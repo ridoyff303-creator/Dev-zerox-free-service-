@@ -1,0 +1,57 @@
+{
+  "rules": {
+    "ZEROX": {
+      ".read": true,
+      "branding": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "theme": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "categories": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "moreMenu": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "video": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "videoCollection": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "maintenance": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "update": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "switches": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "uploadedRawLinks": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "bypass": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "keys": {
+        ".read": true,
+        "$keyId": {
+          ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'",
+          "device_id": {
+            ".write": "newData.isString() && (data.val() === '' || !data.exists() || data.val() === newData.val() || (auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'))"
+          }
+        }
+      },
+      "devices": { ".read": true, ".write": true },
+      "logs": { ".read": true, ".write": true }
+    },
+    "Zerox_KingMods": {
+      ".read": true,
+      "app_name": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "logo_url": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "show_expiry_card": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "app_config": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "mode_selection": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "theme_config": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "maintenance": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "floating_config": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "uploaded_raw_links": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "force_subscribe": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "keys": {
+        ".read": true,
+        "$keyId": {
+          ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'",
+          "device_id": {
+            ".write": "newData.isString() && (data.val() === '' || !data.exists() || data.val() === newData.val() || (auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'))"
+          },
+          "devices": {
+            ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'"
+          }
+        }
+      },
+      "blocked_devices": { ".read": true, ".write": "auth != null && auth.uid === 'l4CRVuPLITdjT5GRxHoEusxQ3M32'" },
+      "key_login_counts": { ".read": true, ".write": true },
+      "login_devices": { ".read": true, ".write": true }
+    }
+  }
+}
