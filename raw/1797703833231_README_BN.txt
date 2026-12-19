@@ -1,0 +1,28 @@
+FOX KEY LICENSE ADMIN
+=====================
+
+এই প্যানেলটি আপনার FOX/Firebase login dialog-এর schema অনুসারে:
+licenses/{key}
+  status: "active" অথবা "disabled"
+  uid: Firebase Anonymous Auth UID (device binding)
+  expiryAt: Unix timestamp in milliseconds
+
+গুরুত্বপূর্ণ:
+- google-services.json হলো Android client config; এটি Admin SDK service account নয়।
+- Firebase Console > Project settings > Service accounts > Generate new private key থেকে service-account JSON ডাউনলোড করুন।
+- সেই JSON ফাইলটি এই project folder-এর বাইরে নিরাপদে রাখুন। কখনো public hosting বা GitHub-এ দেবেন না।
+- Termux-এ Node.js ইনস্টল করে এই project folder-এ:
+    npm install
+    export GOOGLE_APPLICATION_CREDENTIALS="/full/path/to/service-account.json"
+    export PORT=3000
+    npm start
+- তারপর একই ডিভাইসে http://127.0.0.1:3000 খুলুন।
+- অন্য ডিভাইস/ইন্টারনেট থেকে ব্যবহারের জন্য HTTPS hosting দরকার।
+- Firebase Authentication-এ Email/Password enable করে admin email account তৈরি করুন।
+- server.js-এ ADMIN_UID আগে থেকেই আপনার দেওয়া UID দিয়ে বসানো আছে।
+- Firebase RTDB rules-এ licenses client write=false রাখুন; Admin SDK server rules bypass করে।
+- App-এর license login code অবশ্যই licenses/{key} থেকে status, uid, expiryAt যাচাই করবে।
+- UID ফাঁকা license-কে app-এর বর্তমান logic স্বয়ংক্রিয়ভাবে প্রথম ডিভাইসে bind করবে না।
+- Android app-এ anonymous authentication enable থাকতে হবে এবং app থেকে পাওয়া Firebase Anonymous UID-ই এখানে bind করতে হবে।
+
+এটি license management panel; APK build বা app-এর login code নিজে পরিবর্তন করে না।
