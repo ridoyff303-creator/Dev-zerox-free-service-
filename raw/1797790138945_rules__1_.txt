@@ -1,0 +1,57 @@
+{
+  "rules": {
+    "ZEROX": {
+      ".read": true,
+      "branding": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "theme": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "categories": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "moreMenu": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "video": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "videoCollection": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "maintenance": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "update": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "switches": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "uploadedRawLinks": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "bypass": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "keys": {
+        ".read": true,
+        "$keyId": {
+          ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'",
+          "device_id": {
+            ".write": "newData.isString() && (data.val() === '' || !data.exists() || data.val() === newData.val() || (auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'))"
+          }
+        }
+      },
+      "devices": { ".read": true, ".write": true },
+      "logs": { ".read": true, ".write": true }
+    },
+    "Zerox_KingMods": {
+      ".read": true,
+      "app_name": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "logo_url": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "show_expiry_card": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "app_config": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "mode_selection": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "theme_config": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "maintenance": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "floating_config": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "uploaded_raw_links": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "force_subscribe": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "keys": {
+        ".read": true,
+        "$keyId": {
+          ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'",
+          "device_id": {
+            ".write": "newData.isString() && (data.val() === '' || !data.exists() || data.val() === newData.val() || (auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'))"
+          },
+          "devices": {
+            ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'"
+          }
+        }
+      },
+      "blocked_devices": { ".read": true, ".write": "auth != null && auth.uid === 'wmzOS0haJAcUyC8vIf2NhYqpqUF2'" },
+      "key_login_counts": { ".read": true, ".write": true },
+      "login_devices": { ".read": true, ".write": true }
+    }
+  }
+}
