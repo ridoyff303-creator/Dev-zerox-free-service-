@@ -1,0 +1,515 @@
+--------- beginning of main
+12-19 22:04:03.852 24343 24343 I ackdexa64:blac: Using generational CollectorTypeCC GC.
+12-19 22:04:03.857 24343 24343 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-19 22:04:03.863 24343 24343 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10238; state: DISABLED
+12-19 22:04:03.872 24343 24343 D nativeloader: Configuring clns-4 for other apk /data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/lib/arm64:/data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/top.niunaijun.blackdexa64
+12-19 22:04:03.872 24343 24343 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libcamera_algoup_jni.xiaomi.so:libcamera_mianode_jni.xiaomi.so:libupdateprof.qti.so:libthermalclient.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-19 22:04:03.877 24343 24343 V GraphicsEnvironment: ANGLE Developer option for 'top.niunaijun.blackdexa64' set to: 'default'
+12-19 22:04:03.877 24343 24343 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+--------- beginning of system
+12-19 22:04:03.878 24343 24343 I ForceDarkHelperStubImpl: initialize for top.niunaijun.blackdexa64 , ForceDarkOrigin
+12-19 22:04:03.878 24343 24343 W ResourceType: CREATING STRING CACHE OF 144 bytes
+12-19 22:04:03.880 24343 24343 D nativeloader: Load libforcedarkimpl.so using system ns (caller=/system/framework/miui-framework.jar): ok
+12-19 22:04:03.880 24343 24343 D OpenGLRenderer: JNI_OnLoad success
+12-19 22:04:03.880 24343 24343 I MiuiForceDarkConfig: setConfig density:2.106250, mainRule:0, secondaryRule:0, tertiaryRule:0
+12-19 22:04:03.880 24343 24343 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-19 22:04:03.880 24343 24343 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-19 22:04:03.948 24316 24316 D ViewScrollStubImpl: the value of ScrollFrictionRes is: 0.03
+12-19 22:04:03.950 24316 24316 D IS_CTS_MODE: false
+12-19 22:04:03.950 24316 24316 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:03.951 24316 24316 D IS_CTS_MODE: false
+12-19 22:04:03.951 24316 24316 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:03.952 24316 24316 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+12-19 22:04:03.954 24316 24316 W Looper  : PerfMonitor looperActivity : package=top.niunaijun.blackdexa64/top.niunaijun.blackdex.view.base.WelcomeActivity time=48ms latency=317ms running=0ms  procState=-1  historyMsgCount=2 (msgIndex=2 wall=312ms seq=2 late=8ms h=android.app.ActivityThread$H w=110)
+12-19 22:04:03.954 24316 24316 W Looper  : PerfMonitor looperActivity : package=top.niunaijun.blackdexa64/top.niunaijun.blackdex.view.base.WelcomeActivity time=0ms latency=365ms running=0ms  procState=-1  historyMsgCount=3 (msgIndex=2 wall=312ms seq=2 late=8ms h=android.app.ActivityThread$H w=110)
+12-19 22:04:03.979 24316 24316 D IS_CTS_MODE: false
+12-19 22:04:03.979 24316 24316 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:03.980 24316 24316 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+12-19 22:04:04.002 24316 24361 W SQLiteLog: (28) double-quoted string literal: "1797432627059"
+12-19 22:04:04.002 24316 24361 W SQLiteLog: (28) double-quoted string literal: "1FACA9F4F2CFA689CE7BB89F1A29F3A2"
+12-19 22:04:04.008 24316 24361 W SQLiteLog: (28) double-quoted string literal: "1797432627059"
+12-19 22:04:04.008 24316 24361 W SQLiteLog: (28) double-quoted string literal: "0"
+12-19 22:04:04.008 24316 24361 W SQLiteLog: (28) double-quoted string literal: ""
+12-19 22:04:04.008 24316 24361 W SQLiteLog: (28) double-quoted string literal: ""
+12-19 22:04:04.008 24316 24361 W SQLiteLog: (28) double-quoted string literal: "1FACA9F4F2CFA689CE7BB89F1A29F3A2"
+12-19 22:04:04.013 24316 24372 W IconCustomizer: can't load transform_config.xml
+12-19 22:04:04.014 24316 24361 W SQLiteLog: (28) double-quoted string literal: "A726F86E329A863E6FC3CF1474945588"
+12-19 22:04:04.014 24316 24361 W SQLiteLog: (28) double-quoted string literal: ""
+12-19 22:04:04.014 24316 24361 W SQLiteLog: (28) double-quoted string literal: "A726F86E329A863E6FC3CF1474945588"
+12-19 22:04:04.014 24316 24361 W SQLiteLog: (28) double-quoted string literal: "-1"
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: QUALCOMM build                   : 83a0eede45, If3f4a1ab82
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Build Date                       : 11/18/21
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: EV031.32.02.15
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Local Branch                     : 
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.070
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Remote Branch                    : NONE
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Build Config                     : S P 10.0.6 AArch64
+12-19 22:04:04.017 24316 24364 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+12-19 22:04:04.021 24316 24364 I AdrenoGLES-0: PFP: 0x016ee190, ME: 0x00000000
+12-19 22:04:04.036 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.037 24316 24364 D hw-ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-19 22:04:04.038 24316 24372 D IconCustomizer: Generate customized icon for com.copy.paste.ocr.screen.text.copy.text.on.screen.png
+12-19 22:04:04.058 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.060 24316 24372 D IconCustomizer: Generate customized icon for com.whereismytrain.android.png
+12-19 22:04:04.089 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:04.177 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.178 24316 24372 D IconCustomizer: Generate customized icon for com.sketchware.remod.png
+12-19 22:04:04.216 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.216 24316 24372 D IconCustomizer: Generate customized icon for com.openai.chatgpt.png
+12-19 22:04:04.254 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.255 24316 24372 D IconCustomizer: Generate customized icon for moe.shizuku.privileged.api.png
+12-19 22:04:04.283 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.283 24316 24372 D IconCustomizer: Generate customized icon for com.handycloset.android.eraser.png
+12-19 22:04:04.310 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.310 24316 24372 D IconCustomizer: Generate customized icon for bin.mt.plus.canary.png
+12-19 22:04:04.328 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.328 24316 24372 D IconCustomizer: Generate customized icon for bin.mt.plus.png
+12-19 22:04:04.340 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.340 24316 24372 D IconCustomizer: Generate customized icon for com.f0x1d.logfox.png
+12-19 22:04:04.357 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.357 24316 24372 D IconCustomizer: Generate customized icon for com.snaptube.premium.png
+12-19 22:04:04.386 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.387 24316 24372 D IconCustomizer: Generate customized icon for videoeditor.videorecorder.screenrecorder.png
+12-19 22:04:04.401 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.402 24316 24372 D IconCustomizer: Generate customized icon for ff.unbanid.png
+12-19 22:04:04.418 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.419 24316 24372 D IconCustomizer: Generate customized icon for com.dts.freefiremax.png
+12-19 22:04:04.433 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.434 24316 24372 D IconCustomizer: Generate customized icon for duy.com.text_converter.png
+12-19 22:04:04.451 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.452 24316 24372 D IconCustomizer: Generate customized icon for com.indus.appstore.png
+12-19 22:04:04.480 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.481 24316 24372 D IconCustomizer: Generate customized icon for com.gmail.heagoo.apkeditor.pro.png
+12-19 22:04:04.489 24316 24372 I incfs   : Initial API level of the device: 30
+12-19 22:04:04.490 24316 24372 W libc    : Access denied finding property "ro.incremental.enable"
+12-19 22:04:04.490 24316 24372 I incfs   : ro.incremental.enable: 
+12-19 22:04:04.490 24316 24372 I incfs   : IncFs_Features: v1
+12-19 22:04:04.476 24316 24316 W DefaultDispatch: type=1400 audit(0.0:35279): avc: denied { read } for name="u:object_r:incremental_prop:s0" dev="tmpfs" ino=10053 scontext=u:r:untrusted_app:s0:c238,c256,c512,c768 tcontext=u:object_r:incremental_prop:s0 tclass=file permissive=0 app=top.niunaijun.blackdexa64
+12-19 22:04:04.476 24316 24316 W DefaultDispatch: type=1400 audit(0.0:35280): avc: denied { ioctl } for path="/data/app/~~vg45F9fKpU5xBXomWjLRuA==/com.jio.myjio-6Vsu2vE5JxNdthofpn9qLA==/base.apk" dev="incremental-fs" ino=884490 ioctlcmd=0x6722 scontext=u:r:untrusted_app:s0:c238,c256,c512,c768 tcontext=u:object_r:apk_data_file:s0 tclass=file permissive=0 app=top.niunaijun.blackdexa64
+12-19 22:04:04.486 24316 24316 W DefaultDispatch: type=1400 audit(0.0:35281): avc: denied { ioctl } for path="/data/app/~~vg45F9fKpU5xBXomWjLRuA==/com.jio.myjio-6Vsu2vE5JxNdthofpn9qLA==/split_config.xxhdpi.apk" dev="incremental-fs" ino=922450 ioctlcmd=0x6722 scontext=u:r:untrusted_app:s0:c238,c256,c512,c768 tcontext=u:object_r:apk_data_file:s0 tclass=file permissive=0 app=top.niunaijun.blackdexa64
+12-19 22:04:04.503 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.504 24316 24372 D IconCustomizer: Generate customized icon for era.unban.png
+12-19 22:04:04.557 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.557 24316 24372 D IconCustomizer: Generate customized icon for alienkrishn.dptkiller.png
+12-19 22:04:04.605 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.606 24316 24372 D IconCustomizer: Generate customized icon for com.garena.game.ffi.png
+12-19 22:04:04.657 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.659 24316 24372 D IconCustomizer: Generate customized icon for pro.sketchware.png
+12-19 22:04:04.676 24316 24372 D IconCustomizer: Content Ratio = -1.0
+12-19 22:04:04.676 24316 24372 D IconCustomizer: Generate customized icon for com.venter.hopweb.png
+12-19 22:04:05.335 24316 24316 W MirrorManager: this model don't Support
+12-19 22:04:05.395 24316 24316 D IS_CTS_MODE: false
+12-19 22:04:05.395 24316 24316 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:05.512 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus false
+12-19 22:04:05.513 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:05.610 24316 24321 W jun.blackdexa6: Cleared Reference was only reachable from finalizer (only reported once)
+12-19 22:04:11.393 24316 24364 D OpenGLRenderer: endAllActiveAnimators on 0xb400006e79dd3400 (RippleDrawable) with handle 0xb400006eedc59880
+12-19 22:04:11.394 24316 24364 D OpenGLRenderer: endAllActiveAnimators on 0xb400006e79ccc100 (RippleDrawable) with handle 0xb400006fca591500
+12-19 22:04:11.424 24316 24316 D IS_CTS_MODE: false
+12-19 22:04:11.424 24316 24316 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:11.433 24316 24316 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10238; state: ENABLED
+12-19 22:04:11.458 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:11.463 24343 24353 D BPackageInstallerService: installPackageAsUser: CreateUserExecutor exec: 0
+12-19 22:04:11.464 24343 24353 D BPackageInstallerService: installPackageAsUser: CreatePackageExecutor exec: 0
+12-19 22:04:11.477 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus false
+12-19 22:04:11.495 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:11.594 24343 24353 D BPackageInstallerService: installPackageAsUser: CopyExecutor exec: 0
+12-19 22:04:11.650 24343 24353 D Settings: loaded Package: com.rishabhmods
+12-19 22:04:11.650 24343 24353 D BPackageManagerService: onPackageInstalled: com.rishabhmods, userId: 0
+12-19 22:04:11.651 24316 24372 W BpBinder: Slow Binder: BpBinder transact took 254 ms, interface=top.niunaijun.blackbox.core.system.pm.IBPackageManagerService, code=16 oneway=false
+12-19 22:04:11.658 24343 24353 D TestActivity: startActivityLocked : ComponentInfo{com.rishabhmods/com.fakelag.sunnymod.A0}
+12-19 22:04:11.658 24343 24353 W System.err: java.lang.Exception: Stack trace
+12-19 22:04:11.658 24343 24353 W System.err: 	at java.lang.Thread.dumpStack(Thread.java:2354)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.pm.BPackageManagerService.getApplicationInfo(BPackageManagerService.java:90)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.BProcessManager.startProcessLocked(BProcessManager.java:49)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.am.ActivityStack.startActivityProcess(ActivityStack.java:244)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.am.ActivityStack.startActivityInNewTaskLocked(ActivityStack.java:254)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.am.ActivityStack.startActivityLocked(ActivityStack.java:118)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.am.BActivityManagerService.startActivity(BActivityManagerService.java:187)
+12-19 22:04:11.658 24343 24353 W System.err: 	at top.niunaijun.blackbox.core.system.am.IBActivityManagerService$Stub.onTransact(IBActivityManagerService.java:155)
+12-19 22:04:11.658 24343 24353 W System.err: 	at android.os.Binder.execTransactInternal(Binder.java:1182)
+12-19 22:04:11.658 24343 24353 W System.err: 	at android.os.Binder.execTransact(Binder.java:1146)
+12-19 22:04:11.658 24343 24353 D BPackageManagerService: top.niunaijun.blackbox.core.system.pm.BPackageSettings@b88ea2f
+12-19 22:04:11.659 24343 24353 D BPackageManagerService: top.niunaijun.blackbox.core.system.pm.BPackage@383c
+12-19 22:04:11.659 24343 24353 D BPackageManagerService: flags : 786432
+12-19 22:04:11.659 24343 24353 D BPackageManagerService: userID : 0
+12-19 22:04:11.661 24343 24353 D BProcessManager: init bUid = 10017, bPid = 0
+12-19 22:04:11.661 24343 24353 D BProcessManager: initProcess: com.rishabhmods
+12-19 22:04:11.690 24400 24400 I .blackdexa64:p: Using generational CollectorTypeCC GC.
+12-19 22:04:11.694 24400 24400 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-19 22:04:11.702 24400 24400 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10238; state: DISABLED
+12-19 22:04:11.729 24400 24400 D nativeloader: Configuring clns-4 for other apk /data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/lib/arm64:/data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/top.niunaijun.blackdexa64
+12-19 22:04:11.729 24400 24400 D nativeloader: Extending system_exposed_libraries: libvraudio_client.qti.so:libbinauralrenderer_wrapper.qti.so:libhoaeffects.qti.so:libQOC.qti.so:libcamera_algoup_jni.xiaomi.so:libcamera_mianode_jni.xiaomi.so:libupdateprof.qti.so:libthermalclient.qti.so:libQOC.qti.so:libdiag_system.qti.so:libqape.qti.so:libqesdk_ndk_platform.qti.so:liblistenjni.qti.so
+12-19 22:04:11.742 24400 24400 V GraphicsEnvironment: ANGLE Developer option for 'top.niunaijun.blackdexa64' set to: 'default'
+12-19 22:04:11.743 24400 24400 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+12-19 22:04:11.745 24400 24400 I ForceDarkHelperStubImpl: initialize for top.niunaijun.blackdexa64 , ForceDarkOrigin
+12-19 22:04:11.746 24400 24400 W ResourceType: CREATING STRING CACHE OF 144 bytes
+12-19 22:04:11.749 24400 24400 D nativeloader: Load libforcedarkimpl.so using system ns (caller=/system/framework/miui-framework.jar): ok
+12-19 22:04:11.749 24400 24400 D OpenGLRenderer: JNI_OnLoad success
+12-19 22:04:11.749 24400 24400 I MiuiForceDarkConfig: setConfig density:2.106250, mainRule:0, secondaryRule:0, tertiaryRule:0
+12-19 22:04:11.751 24400 24400 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-19 22:04:11.751 24400 24400 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-19 22:04:11.854 24316 24361 W SQLiteLog: (28) double-quoted string literal: "+RDNGgHSh7AsCwLQGcPzUWQkChVujjXu9JJd+g2bODH1xZy6XtOxZfUv+Ox32g91A+sE5kzbPKYA
+12-19 22:04:11.854 24316 24361 W SQLiteLog: 0yupqfjATCi7CiK3oYSTje/8Jte1aSHFfHY4UOGf7sMEQKiqJ/Lf0U7oqXXUNW4Xk0B5J22Z2Psg
+12-19 22:04:11.854 24316 24361 W SQLiteLog: jEmAF6ecFYymG6RLspOs4d1a
+12-19 22:04:11.854 24316 24361 W SQLiteLog: (28) double-quoted string literal: "A726F86E329A863E6FC3CF1474945588"
+12-19 22:04:11.864 24343 24352 W System.err: java.lang.Exception: Stack trace
+12-19 22:04:11.864 24400 24410 D AppScoutStateMachine: 24400-ScoutStateMachinecreated
+12-19 22:04:11.864 24343 24352 W System.err: 	at java.lang.Thread.dumpStack(Thread.java:2354)
+12-19 22:04:11.864 24343 24352 W System.err: 	at top.niunaijun.blackbox.core.system.pm.BPackageManagerService.getApplicationInfo(BPackageManagerService.java:90)
+12-19 22:04:11.864 24343 24352 W System.err: 	at top.niunaijun.blackbox.core.system.pm.IBPackageManagerService$Stub.onTransact(IBPackageManagerService.java:244)
+12-19 22:04:11.864 24343 24352 W System.err: 	at android.os.Binder.execTransactInternal(Binder.java:1182)
+12-19 22:04:11.864 24343 24352 W System.err: 	at android.os.Binder.execTransact(Binder.java:1146)
+12-19 22:04:11.864 24343 24352 D BPackageManagerService: top.niunaijun.blackbox.core.system.pm.BPackageSettings@b88ea2f
+12-19 22:04:11.864 24343 24352 D BPackageManagerService: top.niunaijun.blackbox.core.system.pm.BPackage@383c
+12-19 22:04:11.864 24343 24352 D BPackageManagerService: flags : 269222912
+12-19 22:04:11.864 24343 24352 D BPackageManagerService: userID : 0
+12-19 22:04:11.869 24400 24400 I Dobby   : [*] ================================
+12-19 22:04:11.869 24400 24400 I Dobby   : [*] Dobby
+12-19 22:04:11.869 24400 24400 I Dobby   : [*] ================================
+12-19 22:04:11.869 24400 24400 I Dobby   : [*] dobby in debug log mode, disable with cmake flag "-DDOBBY_DEBUG=OFF"
+12-19 22:04:11.869 24400 24400 D nativeloader: Load /data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/lib/arm64/libblackdex.so using class loader ns clns-4 (caller=/data/app/~~WWOfzK-Z5v0wp1Pnn1jJdA==/top.niunaijun.blackdexa64-jux8VlqVEjJM4JJ1sCXCZg==/base.apk): ok
+12-19 22:04:11.869 24400 24400 D VmCore  : VmCore init.
+12-19 22:04:11.869 24343 24352 W System.err: java.lang.Exception: Stack trace
+12-19 22:04:11.870 24343 24352 W System.err: 	at java.lang.Thread.dumpStack(Thread.java:2354)
+12-19 22:04:11.870 24343 24352 W System.err: 	at top.niunaijun.blackbox.core.system.pm.BPackageManagerService.getApplicationInfo(BPackageManagerService.java:90)
+12-19 22:04:11.870 24343 24352 W System.err: 	at top.niunaijun.blackbox.core.system.pm.IBPackageManagerService$Stub.onTransact(IBPackageManagerService.java:244)
+12-19 22:04:11.870 24343 24352 W System.err: 	at android.os.Binder.execTransactInternal(Binder.java:1182)
+12-19 22:04:11.870 24343 24352 W System.err: 	at android.os.Binder.execTransact(Binder.java:1146)
+12-19 22:04:11.870 24343 24352 D BPackageManagerService: top.niunaijun.blackbox.core.system.pm.BPackageSettings@b88ea2f
+12-19 22:04:11.870 24343 24352 D BPackageManagerService: top.niunaijun.blackbox.core.system.pm.BPackage@383c
+12-19 22:04:11.870 24343 24352 D BPackageManagerService: flags : 786560
+12-19 22:04:11.870 24343 24352 D BPackageManagerService: userID : 0
+12-19 22:04:11.878 24400 24400 W ContextImpl: Failed to ensure /storage/emulated/0/Android/data/com.rishabhmods/cache: java.lang.SecurityException: Invalid mkdirs path: /storage/emulated/0/Android/data/com.rishabhmods/cache does not contain calling package top.niunaijun.blackdexa64
+12-19 22:04:11.878 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：canonicalize0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：getLastModifiedTime0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：setPermission0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：createFileExclusively0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：list0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：createDirectory0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：setLastModifiedTime0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：setReadOnly0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：java/io/UnixFileSystem, method：getSpace0
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：android/os/Process, method：sendSignal
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：android/os/Process, method：sendSignalQuiet
+12-19 22:04:11.879 24400 24400 E VmCore  : not native method
+12-19 22:04:11.879 24400 24400 E VmCore  : check flags error. class：android/os/Process, method：killProcessGroup
+12-19 22:04:11.879 24400 24400 E .blackdexa64:p: Attempt to load writable dex file: /data/user/0/top.niunaijun.blackdexa64/virtual/cache/vm.apk
+12-19 22:04:11.882 24400 24400 E .blackdexa64:p: Attempt to load writable dex file: /data/user/0/top.niunaijun.blackdexa64/virtual/cache/junit.apk
+12-19 22:04:11.884 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus false
+12-19 22:04:11.885 24400 24400 E .blackdexa64:p: Attempt to load writable dex file: /data/user/0/top.niunaijun.blackdexa64/virtual/data/app/com.rishabhmods/base.apk
+12-19 22:04:11.896 24400 24400 D nativeloader: Configuring clns-5 for other apk /data/user/0/top.niunaijun.blackdexa64/virtual/cache/vm.apk:/data/user/0/top.niunaijun.blackdexa64/virtual/cache/junit.apk:/data/user/0/top.niunaijun.blackdexa64/virtual/data/app/com.rishabhmods/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/user/0/top.niunaijun.blackdexa64/virtual/data/app/com.rishabhmods/lib:/data/user/0/top.niunaijun.blackdexa64/virtual/data/app/com.rishabhmods/base.apk!/lib/arm64-v8a:/data/user/0/top.niunaijun.blackdexa64/virtual/cache/vm.apk!/lib/arm64-v8a:/data/user/0/top.niunaijun.blackdexa64/virtual/cache/junit.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/top.niunaijun.blackdexa64/virtual/data/user/0/com.rishabhmods
+12-19 22:04:11.898 24400 24400 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-19 22:04:11.918 24400 24422 W .blackdexa64:p: Method void com.fakelag.sunnymod.PacketTunnelEngine$TcpFlow.connectAndReceive() failed lock verification and will run slower.
+12-19 22:04:11.918 24400 24422 W .blackdexa64:p: Common causes for lock verification issues are non-optimized dex code
+12-19 22:04:11.918 24400 24422 W .blackdexa64:p: and incorrect proguard optimizations.
+12-19 22:04:11.925 24400 24422 W .blackdexa64:p: Method void com.fakelag.sunnymod.runtime.R0.exchange(java.lang.String, boolean, long, com.fakelag.sunnymod.runtime.R0$Completion) failed lock verification and will run slower.
+12-19 22:04:11.969 24400 24400 E .blackdexa64:p: Attempt to load writable dex file: /data/user/0/top.niunaijun.blackdexa64/virtual/cache/empty.apk
+12-19 22:04:11.969 24400 24400 W .blackdexa64:p: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-19 22:04:11.970 24400 24400 E VmCore  : hookDumpDex: after init, beginOffset=3
+12-19 22:04:12.041 24400 24400 E VmCore  : hookDumpDex: LoadMethod(V15)=0x0
+12-19 22:04:12.064 24400 24400 E VmCore  : hookDumpDex: LoadMethod(V14)=0x0
+12-19 22:04:12.131 24400 24400 E VmCore  : hookDumpDex: LoadClass=0x6f180816a4
+12-19 22:04:12.131 24400 24400 E VmCore  : hookDumpDex: DobbyHook LoadClass ret=0
+12-19 22:04:12.132 24400 24400 W .blackdexa64:p: VMRuntime.setHiddenApiExemptions() was called more than once. In a future Android release that will either be no-op or throw an exception. If you believe that there are no alternative APIs for your use case, please see https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces
+12-19 22:04:12.133 24400 24400 D nativeloader: Load libSignatureKiller.so using class loader ns clns-5 (caller=/data/user/0/top.niunaijun.blackdexa64/virtual/data/app/com.rishabhmods/base.apk!2): dlopen failed: library "libSignatureKiller.so" not found
+12-19 22:04:12.133 24400 24400 W System.err: Load SignatureKiller library failed
+12-19 22:04:12.133 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff3240 begin=0x6e98b59044 size=9072972, dumping
+12-19 22:04:12.244 24400 24400 E VmCore  : hook dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/hook_9072972.dex
+12-19 22:04:12.247 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff3240 begin=0x6e98b59044 size=9072972, dumping
+12-19 22:04:12.247 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff3240 begin=0x6e98b59044 size=9072972, dumping
+12-19 22:04:12.249 24400 24400 D AppInstrumentation: callActivityOnCreate: top.niunaijun.blackbox.proxy.ProxyActivity$P0
+12-19 22:04:12.250 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006fca7080e0 begin=0x6f148dd08c size=4276424, dumping
+12-19 22:04:12.253 24400 24400 E VmCore  : Open dex error Failure to verify dex file '': Unknown map section type f000
+12-19 22:04:12.257 24400 24400 D ViewScrollStubImpl: the value of ScrollFrictionRes is: 0.03
+12-19 22:04:12.257 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006fca5f43c0 begin=0x6f15aa86fc size=9194088, dumping
+12-19 22:04:12.266 24400 24400 E VmCore  : Open dex error Failure to verify dex file '': Unknown map section type f000
+12-19 22:04:12.266 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006fca5f43c0 begin=0x6f15aa86fc size=9194088, dumping
+12-19 22:04:12.271 24400 24400 E VmCore  : Open dex error Failure to verify dex file '': Unknown map section type f000
+12-19 22:04:12.273 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006fca7080e0 begin=0x6f148dd08c size=4276424, dumping
+12-19 22:04:12.275 24400 24400 E VmCore  : Open dex error Failure to verify dex file '': Unknown map section type f000
+12-19 22:04:12.275 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006fca7080e0 begin=0x6f148dd08c size=4276424, dumping
+12-19 22:04:12.277 24400 24400 E VmCore  : Open dex error Failure to verify dex file '': Unknown map section type f000
+12-19 22:04:12.279 24400 24400 E VmCore  : handleDumpByDexFile: dex_file=0xb400006fca7080e0 begin=0x6f148dd08c size=4276424, dumping
+12-19 22:04:12.281 24400 24400 E VmCore  : Open dex error Failure to verify dex file '': Unknown map section type f000
+12-19 22:04:12.281 24400 24400 D IS_CTS_MODE: false
+12-19 22:04:12.281 24400 24400 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:12.281 24400 24400 D IS_CTS_MODE: false
+12-19 22:04:12.281 24400 24400 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:12.282 24400 24400 D DecorView[]: getWindowModeFromSystem  windowmode is 1
+12-19 22:04:12.283 24400 24400 W Looper  : PerfMonitor looperActivity : package=top.niunaijun.blackdexa64/top.niunaijun.blackbox.proxy.ProxyActivity$P0 time=0ms latency=426ms running=0ms  procState=-1  historyMsgCount=1 (msgIndex=1 wall=426ms seq=4 h=android.app.ActivityThread$H w=159)
+12-19 22:04:12.297 24316 24361 W SQLiteLog: (28) double-quoted string literal: "A726F86E329A863E6FC3CF1474945588"
+12-19 22:04:12.297 24316 24361 W SQLiteLog: (28) double-quoted string literal: ""
+12-19 22:04:12.297 24316 24361 W SQLiteLog: (28) double-quoted string literal: "A726F86E329A863E6FC3CF1474945588"
+12-19 22:04:12.297 24316 24361 W SQLiteLog: (28) double-quoted string literal: "-1"
+12-19 22:04:12.310 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:12.749 24400 24425 D VMCoreJava: autoCallAllMethod: 加载到了自身的类top.niunaijun.blackbox.vm.Vm
+12-19 22:04:12.749 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.758 24400 24425 E VmCore  : hook dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/hook_192572.dex
+12-19 22:04:12.759 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.759 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.759 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.759 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.759 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.759 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.760 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.761 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.762 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.763 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.764 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.765 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.766 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.766 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.766 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.766 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.766 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.767 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.767 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.767 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.767 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.767 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.768 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.768 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.768 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.768 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.769 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.770 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.771 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.772 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.773 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.774 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.774 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.774 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.775 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.775 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.775 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.776 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.777 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.778 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.779 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.780 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.781 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.782 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.783 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.784 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.785 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.786 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.786 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.786 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.786 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.786 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:12.786 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff4e40 begin=0x6fb7cd8000 size=192572, dumping
+12-19 22:04:13.297 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff3240 begin=0x6e98b59044 size=9072972, dumping
+12-19 22:04:13.301 24400 24439 E VmCore  : cookie dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/cookie_632.dex
+12-19 22:04:13.307 24400 24442 E VmCore  : cookie dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/cookie_458120.dex
+12-19 22:04:13.308 24400 24441 E VmCore  : cookie dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/cookie_192572.dex
+12-19 22:04:13.308 24400 24444 E VmCore  : cookie dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/cookie_17336.dex
+12-19 22:04:13.321 24400 24443 E VmCore  : cookie dump dex ======> /storage/emulated/0/@SRCTMH/com.rishabhmods/cookie_667684.dex
+12-19 22:04:13.323 24400 24425 E VmCore  : handleDumpByDexFile: dex_file=0xb400006ef5ff3240 begin=0x6e98b59044 size=9072972, dumping
+12-19 22:04:13.394 24343 24352 I Process : Sending signal. PID: 24400 SIG: 9
+12-19 22:04:13.400 24343 24352 D BPackageInstallerService: uninstallPackageAsUser: RemoveAppExecutor exec: 0
+12-19 22:04:13.402 24343 24352 D BPackageInstallerService: uninstallPackageAsUser: RemoveUserExecutor exec: 0
+12-19 22:04:13.403 24343 24352 D BPackageManagerService: onPackageUninstalled: com.rishabhmods, userId: 0
+12-19 22:04:13.405 24316 24316 D IS_CTS_MODE: false
+12-19 22:04:13.405 24316 24316 D MULTI_WINDOW_SWITCH_ENABLED: false
+12-19 22:04:13.432 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:13.445 24343 24352 D BProcessManager: App Died: com.rishabhmods
+12-19 22:04:13.446 24343 24352 I Process : Sending signal. PID: 24400 SIG: 9
+12-19 22:04:13.467 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus false
+12-19 22:04:13.467 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:14.379 24316 24316 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-19 22:04:14.402 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus true
+12-19 22:04:14.916 24316 24361 W SQLiteLog: (28) double-quoted string literal: "
+12-19 22:04:14.916 24316 24361 W SQLiteLog: (28) double-quoted string literal: "A726F86E329A863E6FC3CF1474945588"
+12-19 22:04:14.925 24316 24316 D DecorView[]: onWindowFocusChanged hasWindowFocus false
