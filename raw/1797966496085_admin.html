@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>X LOVE VIP — Admin Control Center</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    :root{--bg:#040407;--surface:rgba(13,12,18,.96);--surface-2:rgba(23,20,30,.94);--text:#f8fafc;--muted:#a1a1aa;--border:rgba(255,45,111,.28);--primary:#ff2d6f;--secondary:#ff8c00;--ok:#39ff88;--danger:#ff3b5c;--shadow:0 16px 40px rgba(0,0,0,.72),0 0 28px rgba(255,45,111,.16);--neon-glow:rgba(255,45,111,.45);}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}
+    body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:clip;}
+    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;}
+    .login-card{width:100%;max-width:390px;background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);}
+    .brand-badge{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 24px var(--neon-glow);}
+    .login-card h2{text-align:center;font-size:20px;font-weight:900;letter-spacing:.5px;}
+    .login-card p{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 18px;}
+    .f-group{margin-bottom:13px;}
+    .f-group label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;}
+    .inp{width:100%;height:43px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);padding:0 13px;font-size:13px;font-weight:600;outline:none;}
+    .inp:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,45,111,.18);}
+    textarea.inp{height:76px;padding:10px 13px;resize:vertical;}
+    .btn-primary{width:100%;height:45px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:13px;font-weight:900;letter-spacing:.6px;cursor:pointer;box-shadow:0 8px 22px var(--neon-glow);}
+    .btn-primary:active{transform:scale(.95);}
+    .btn-secondary{width:100%;height:41px;margin-top:8px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;}
+    .app-shell{display:none;width:100%;min-height:100vh;}
+    .app-shell.active{display:block;}
+    .topbar{position:sticky;top:0;z-index:30;height:62px;background:var(--surface);border-bottom:1.5px solid var(--border);padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .top-title{font-size:15px;font-weight:900;letter-spacing:.4px;}
+    .top-sub{font-size:10.5px;color:var(--muted);}
+    .btn-logout{height:36px;padding:0 12px;border-radius:11px;border:1.5px solid rgba(239,68,68,.4);background:rgba(239,68,68,.12);color:var(--danger);font-size:11.5px;font-weight:800;cursor:pointer;}
+    .main-container{width:100%;max-width:920px;margin:0 auto;padding:16px 14px 72px;}
+    .section-view{display:none;}
+    .section-view.active{display:block;}
+    .panel-card{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:15px;}
+    .panel-card h3{font-size:15px;font-weight:900;margin-bottom:4px;}
+    .panel-card .desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.45;}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+    @media (max-width:620px){.grid-2{grid-template-columns:1fr;}}
+    .item-row{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .item-title{font-size:13.5px;font-weight:800;}
+    .item-sub{font-size:11px;color:var(--muted);margin-top:2px;word-break:break-all;}
+    .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;}
+    .badge.ok{background:rgba(57,255,136,.15);color:var(--ok);}
+    .badge.exp{background:rgba(255,59,92,.15);color:var(--danger);}
+    .badge.run{background:rgba(255,45,111,.18);color:var(--secondary);}
+    .mini-btns{display:flex;gap:6px;flex-wrap:wrap;}
+    .btn-sm{height:31px;padding:0 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;}
+    .btn-sm.del{border-color:rgba(255,59,92,.4);color:var(--danger);}
+    .btn-sm.edit{border-color:rgba(255,140,0,.5);color:var(--secondary);}
+    .btn-sm.detail{border-color:rgba(57,255,136,.55);color:var(--ok);}
+    .toast{position:fixed;bottom:20px;right:16px;z-index:99;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:12px;font-weight:800;opacity:0;transform:translateY(14px);pointer-events:none;transition:all .22s ease;}
+    .toast.show{opacity:1;transform:translateY(0);}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+    .tab{padding:8px 14px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;}
+    .tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border-color:transparent;}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px;}
+    @media (max-width:620px){.stats-grid{grid-template-columns:1fr;}}
+    .stat-card{background:var(--surface);border:1.5px solid var(--border);border-radius:19px;padding:16px;box-shadow:var(--shadow);}
+    .stat-lbl{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;}
+    .stat-val{font-size:27px;font-weight:900;margin-top:4px;}
+    .stat-hint{font-size:11px;color:var(--muted);margin-top:2px;}
+  </style>
+</head>
+<body>
+  <div class="toast" id="toastBox">Saved</div>
+
+  <div class="login-wrap" id="loginScreen">
+    <div class="login-card">
+      <div class="brand-badge">XL</div>
+      <h2>X LOVE VIP ADMIN</h2>
+      <p>Sign in with Firebase Admin account</p>
+      <div class="f-group"><label>Admin Email</label><input type="email" class="inp" id="admEmail" placeholder="admin@xlovevip.com" /></div>
+      <div class="f-group"><label>Password</label><input type="password" class="inp" id="admPass" placeholder="••••••••" /></div>
+      <button class="btn-primary" onclick="adminLogin()">LOGIN TO DASHBOARD</button>
+    </div>
+  </div>
+
+  <div class="app-shell" id="dashboardShell">
+    <header class="topbar">
+      <div>
+        <div class="top-title" id="headerPanelTitle">X LOVE VIP ADMIN</div>
+        <div class="top-sub" id="headerAdminUid">Connected</div>
+      </div>
+      <button class="btn-logout" onclick="adminLogout()">LOGOUT</button>
+    </header>
+    <main class="main-container">
+      <div class="tabs">
+        <button class="tab active" data-tab="overview" onclick="openTab('overview')">Overview</button>
+        <button class="tab" data-tab="branding" onclick="openTab('branding')">Branding</button>
+        <button class="tab" data-tab="maint" onclick="openTab('maint')">Maintenance</button>
+        <button class="tab" data-tab="mods" onclick="openTab('mods')">Switches</button>
+        <button class="tab" data-tab="keys" onclick="openTab('keys')">VIP Keys</button>
+        <button class="tab" data-tab="links" onclick="openTab('links')">Links</button>
+      </div>
+
+      <section class="section-view active" id="sec-overview">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-lbl">Active Keys</div><div class="stat-val" style="color:var(--ok);" id="statActiveKeys">0</div><div class="stat-hint">Valid & running</div></div>
+          <div class="stat-card"><div class="stat-lbl">Expired Keys</div><div class="stat-val" style="color:var(--danger);" id="statExpiredKeys">0</div><div class="stat-hint">Time ended</div></div>
+          <div class="stat-card"><div class="stat-lbl">Total Switches</div><div class="stat-val" style="color:var(--primary);" id="statTotalSwitches">0</div><div class="stat-hint">In Floating Menu</div></div>
+        </div>
+      </section>
+
+      <section class="section-view" id="sec-branding">
+        <div class="panel-card">
+          <h3>App Branding & Theme</h3>
+          <p class="desc">Configure app title, floating title, logo, and neon colors.</p>
+          <div class="grid-2">
+            <div class="f-group"><label>Main App Title</label><input class="inp" id="cfgAppTitle" placeholder="X LOVE VIP" /></div>
+            <div class="f-group"><label>Floating Menu Title</label><input class="inp" id="cfgFloatTitle" placeholder="X LOVE VIP FLOAT" /></div>
+            <div class="f-group"><label>Logo Short Text (max 4)</label><input class="inp" id="cfgLogoText" maxlength="4" placeholder="XL" /></div>
+            <div class="f-group"><label>Logo Image URL</label><input class="inp" id="cfgLogoUrl" placeholder="https://.../logo.png" /></div>
+            <div class="f-group"><label>Primary Color</label><input type="color" id="cfgPrimaryColor" value="#ff2d6f" style="width:100%;height:43px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-2);" /></div>
+            <div class="f-group"><label>Secondary Color</label><input type="color" id="cfgSecondaryColor" value="#ff8c00" style="width:100%;height:43px;border-radius:13px;border:1.5px solid var(--border);background:var(--surface-2);" /></div>
+          </div>
+          <button class="btn-primary" onclick="saveBranding()">SAVE BRANDING</button>
+        </div>
+      </section>
+
+      <section class="section-view" id="sec-maint">
+        <div class="panel-card">
+          <h3>Maintenance & Force Update</h3>
+          <p class="desc">When enabled, users see a non-closable update popup.</p>
+          <div class="grid-2">
+            <div class="f-group"><label>Maintenance Mode</label><select class="inp" id="cfgMaintEnabled"><option value="false">OFF</option><option value="true">ON (LOCK)</option></select></div>
+            <div class="f-group"><label>Popup Title</label><input class="inp" id="cfgMaintTitle" placeholder="System Update" /></div>
+            <div class="f-group"><label>Update Target</label><input class="inp" id="cfgMaintTarget" placeholder="Core Files" /></div>
+            <div class="f-group"><label>Button Text</label><input class="inp" id="cfgUpdateBtnText" placeholder="UPDATE NOW" /></div>
+            <div class="f-group" style="grid-column:1/-1;"><label>Update URL</label><input class="inp" id="cfgUpdateUrl" placeholder="https://t.me/XLOVEVIP_OFFICIAL" /></div>
+          </div>
+          <div class="f-group"><label>Reason Message</label><textarea class="inp" id="cfgMaintReason" placeholder="Server modules being upgraded..."></textarea></div>
+          <button class="btn-primary" onclick="saveMaintenance()">SAVE MAINTENANCE</button>
+        </div>
+      </section>
+
+      <section class="section-view" id="sec-mods">
+        <div class="panel-card">
+          <h3 id="modFormHeading">Add New Switch</h3>
+          <p class="desc">Floating menu switch buttons.</p>
+          <input type="hidden" id="editModId" value="" />
+          <div class="grid-2">
+            <div class="f-group"><label>Switch Name</label><input class="inp" id="modTitle" placeholder="AIM LOCK CORE" /></div>
+            <div class="f-group"><label>Subtitle</label><input class="inp" id="modSubtitle" placeholder="Backup • Inject • Restore" /></div>
+            <div class="f-group"><label>Source URL (GitHub Raw / Direct)</label><input class="inp" id="modSourceUrl" placeholder="https://raw.githubusercontent.com/..." /></div>
+            <div class="f-group"><label>Local File Path (Optional)</label><input class="inp" id="modLocalPath" placeholder="/sdcard/Download/mod.bin" /></div>
+            <div class="f-group"><label>Target Path (Root)</label><input class="inp" id="modTargetPath" placeholder="/data/local/tmp/aim.bin" /></div>
+            <div class="f-group"><label>Delete Files (comma separated)</label><input class="inp" id="modDeleteFiles" placeholder="file1.bin, file2.so" /></div>
+            <div class="f-group"><label>Backup Path</label><input class="inp" id="modBackupPath" value="/sdcard/XLoveVipBackup/mod.bak" /></div>
+            <div class="f-group"><label>Chmod</label><input class="inp" id="modChmod" value="0755" /></div>
+            <div class="f-group"><label>Status</label><select class="inp" id="modEnabled"><option value="true">ENABLED</option><option value="false">DISABLED</option></select></div>
+          </div>
+          <button class="btn-primary" id="btnSaveMod" onclick="saveModForm()">+ ADD SWITCH</button>
+          <button class="btn-secondary" id="btnCancelModEdit" style="display:none;" onclick="cancelModEdit()">CANCEL EDIT</button>
+        </div>
+        <div class="panel-card"><h3>Added Switches (<span id="modCountLabel">0</span>)</h3><div id="modsListBox"></div></div>
+      </section>
+
+      <section class="section-view" id="sec-keys">
+        <div class="panel-card">
+          <h3 id="keyFormHeading">Create VIP Key</h3>
+          <p class="desc">VIP access keys with expiry & device limit.</p>
+          <input type="hidden" id="editKeyOriginalId" value="" />
+          <div class="grid-2">
+            <div class="f-group"><label>Access Key</label><div style="display:flex;gap:6px;"><input class="inp" id="keyCodeInput" placeholder="XLOVEVIP-XXXXX-KEY" /><button class="btn-sm" style="height:43px;white-space:nowrap;" onclick="generateRandomKey()">Random</button></div></div>
+            <div class="f-group"><label>User Name</label><input class="inp" id="keyUserName" placeholder="VIP_PLAYER" /></div>
+            <div class="f-group"><label>Duration</label><input type="number" class="inp" id="keyDurationVal" value="30" min="1" /></div>
+            <div class="f-group"><label>Unit</label><select class="inp" id="keyDurationUnit"><option value="days">Days</option><option value="hours">Hours</option></select></div>
+            <div class="f-group" style="grid-column:1/-1;"><label>Max Devices (0 = Unlimited)</label><input type="number" class="inp" id="keyMaxDevices" value="0" min="0" /></div>
+          </div>
+          <button class="btn-primary" id="btnSaveKey" onclick="saveKeyForm()">+ CREATE KEY</button>
+          <button class="btn-secondary" id="btnCancelKeyEdit" style="display:none;" onclick="cancelKeyEdit()">CANCEL EDIT</button>
+        </div>
+        <div class="panel-card"><h3>All VIP Keys</h3><div id="keysListBox"></div></div>
+      </section>
+
+      <section class="section-view" id="sec-links">
+        <div class="panel-card">
+          <h3>Links & Messages</h3>
+          <p class="desc">Purchase URL, Get Key URL, Telegram, and messages.</p>
+          <div class="grid-2">
+            <div class="f-group"><label>Purchase Key URL</label><input class="inp" id="cfgPurchaseKeyUrl" placeholder="https://t.me/XLOVEVIP_PURCHASE" /></div>
+            <div class="f-group"><label>Get Key URL</label><input class="inp" id="cfgGetKeyUrl" placeholder="https://t.me/XLOVEVIP_FREE" /></div>
+            <div class="f-group"><label>Telegram Handle</label><input class="inp" id="cfgTgHandle" placeholder="@XLOVEVIP_OFFICIAL" /></div>
+            <div class="f-group"><label>Telegram Full URL</label><input class="inp" id="cfgTgUrl" placeholder="https://t.me/XLOVEVIP_OFFICIAL" /></div>
+            <div class="f-group"><label>Show Buy Button</label><select class="inp" id="cfgShowBuy"><option value="true">SHOW</option><option value="false">HIDE</option></select></div>
+            <div class="f-group"><label>Show Get Key Button</label><select class="inp" id="cfgShowGet"><option value="true">SHOW</option><option value="false">HIDE</option></select></div>
+            <div class="f-group"><label>Login Button Text</label><input class="inp" id="cfgLoginBtn" placeholder="LOGIN" /></div>
+            <div class="f-group"><label>Login Success Toast</label><input class="inp" id="cfgMsgLoginOk" value="Login Successful!" /></div>
+          </div>
+          <button class="btn-primary" onclick="saveLinks()">SAVE LINKS</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwtOZl2_OYY2xbcOhaeyvN42oEKNUJLIA",
+      authDomain: "xlove-ak.firebaseapp.com",
+      databaseURL: "https://xlove-ak-default-rtdb.firebaseio.com",
+      projectId: "xlove-ak",
+      storageBucket: "xlove-ak.firebasestorage.app",
+      messagingSenderId: "597192011985",
+      appId: "1:597192011985:android:51143d9a0fccffe331f15f0"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+    const NODE_CFG = "X_love_vip_config";
+    const NODE_MODS = "X_love_vip_mods";
+    const NODE_KEYS = "X_love_vip_keys";
+    const modsCache = {}, keysCache = {};
+    let configInitialized = false;
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.innerText = msg; box.classList.add("show");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => box.classList.remove("show"), 2200);
+    }
+    function openTab(tab) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".section-view").forEach(s => s.classList.remove("active"));
+      document.querySelector('.tab[data-tab="' + tab + '"]').classList.add("active");
+      document.getElementById("sec-" + tab).classList.add("active");
+    }
+    function adminLogin() {
+      const email = document.getElementById("admEmail").value.trim();
+      const pass = document.getElementById("admPass").value.trim();
+      if (!email || !pass) return showToast("Enter email & password");
+      auth.signInWithEmailAndPassword(email, pass)
+        .then(() => showToast("Login Successful"))
+        .catch(e => showToast("Login Failed: " + e.message));
+    }
+    function adminLogout() {
+      auth.signOut().then(() => { showToast("Logged out"); configInitialized = false; });
+    }
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("dashboardShell").classList.add("active");
+        document.getElementById("headerAdminUid").innerText = "UID: " + user.uid;
+        if (!configInitialized) startSync();
+      } else {
+        document.getElementById("dashboardShell").classList.remove("active");
+        document.getElementById("loginScreen").style.display = "flex";
+      }
+    });
+
+    function startSync() {
+      configInitialized = true;
+      db.ref(NODE_CFG).on("value", snap => {
+        const c = snap.val() || {};
+        document.getElementById("cfgAppTitle").value = c.app_title || "X LOVE VIP";
+        document.getElementById("cfgFloatTitle").value = c.float_title || "X LOVE VIP FLOAT";
+        document.getElementById("cfgLogoText").value = c.logo_text || "XL";
+        document.getElementById("cfgLogoUrl").value = c.logo_url || "";
+        document.getElementById("cfgPrimaryColor").value = c.primary_color || "#ff2d6f";
+        document.getElementById("cfgSecondaryColor").value = c.secondary_color || "#ff8c00";
+        document.getElementById("cfgMaintEnabled").value = (c.maintenance_enabled === true || c.maintenance_enabled === "true") ? "true" : "false";
+        document.getElementById("cfgMaintTitle").value = c.maintenance_title || "System Update";
+        document.getElementById("cfgMaintTarget").value = c.maintenance_target || "Core Files";
+        document.getElementById("cfgMaintReason").value = c.maintenance_reason || "Server modules being upgraded";
+        document.getElementById("cfgUpdateBtnText").value = c.update_btn_text || "UPDATE NOW";
+        document.getElementById("cfgUpdateUrl").value = c.update_url || "https://t.me/XLOVEVIP_OFFICIAL";
+        document.getElementById("cfgPurchaseKeyUrl").value = c.purchase_key_url || "https://t.me/XLOVEVIP_PURCHASE";
+        document.getElementById("cfgGetKeyUrl").value = c.get_key_url || "https://t.me/XLOVEVIP_FREE";
+        document.getElementById("cfgTgHandle").value = c.telegram_handle || "@XLOVEVIP_OFFICIAL";
+        document.getElementById("cfgTgUrl").value = c.telegram_url || "https://t.me/XLOVEVIP_OFFICIAL";
+        document.getElementById("cfgShowBuy").value = c.show_buy_button === false ? "false" : "true";
+        document.getElementById("cfgShowGet").value = c.show_get_key_button === false ? "false" : "true";
+        document.getElementById("cfgLoginBtn").value = c.login_btn_text || "LOGIN";
+        document.getElementById("cfgMsgLoginOk").value = c.msg_login_ok || "Login Successful!";
+      });
+
+      db.ref(NODE_MODS).on("value", snap => {
+        const box = document.getElementById("modsListBox");
+        box.innerHTML = "";
+        Object.keys(modsCache).forEach(k => delete modsCache[k]);
+        let total = 0;
+        snap.forEach(child => {
+          total++;
+          const id = child.key, m = child.val() || {};
+          modsCache[id] = m;
+          const enabled = !(m.enabled === false || m.enabled === "false");
+          const row = document.createElement("div");
+          row.className = "item-row";
+          row.innerHTML = `
+            <div>
+              <div class="item-title">${m.title || id} <span class="badge ${enabled ? 'ok' : 'exp'}">${enabled ? 'ENABLED' : 'DISABLED'}</span></div>
+              <div class="item-sub">Target: ${m.target_path || '-'}</div>
+              <div class="item-sub">Source: ${m.source_url || '-'}</div>
+            </div>
+            <div class="mini-btns">
+              <button class="btn-sm edit" onclick="startEditMod('${id}')">Edit</button>
+              <button class="btn-sm" onclick="toggleMod('${id}',${!enabled})">${enabled ? 'Disable' : 'Enable'}</button>
+              <button class="btn-sm del" onclick="deleteMod('${id}')">Delete</button>
+            </div>`;
+          box.appendChild(row);
+        });
+        document.getElementById("statTotalSwitches").innerText = total;
+        document.getElementById("modCountLabel").innerText = total;
+      });
+
+      db.ref(NODE_KEYS).on("value", snap => {
+        Object.keys(keysCache).forEach(k => delete keysCache[k]);
+        snap.forEach(child => keysCache[child.key] = child.val() || {});
+        renderKeys();
+      });
+    }
+
+    function renderKeys() {
+      const box = document.getElementById("keysListBox");
+      box.innerHTML = "";
+      let activeCount = 0, expiredCount = 0;
+      const now = Date.now();
+      Object.keys(keysCache).forEach(keyId => {
+        const k = keysCache[keyId] || {};
+        let expMs = Number(k.expire_at || 0);
+        const isExpired = expMs > 0 && now > expMs;
+        if (isExpired) expiredCount++; else activeCount++;
+        const maxDev = parseInt(k.max_devices || 0, 10);
+        const unlimited = k.unlimited_devices === true || k.unlimited_devices === "true" || maxDev === 0;
+        const limitLabel = unlimited ? "Unlimited" : String(maxDev);
+        const devices = k.devices || {};
+        const deviceCount = Object.keys(devices).length;
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div>
+            <div class="item-title">${keyId} <span class="badge ${isExpired ? 'exp' : 'ok'}">${isExpired ? 'EXPIRED' : 'ACTIVE'}</span> <span class="badge run">DEVICES: ${deviceCount}/${limitLabel}</span></div>
+            <div class="item-sub">User: ${k.user_name || 'VIP'} • Expiry: ${expMs > 0 ? new Date(expMs).toLocaleString() : 'Unlimited'}</div>
+          </div>
+          <div class="mini-btns">
+            <button class="btn-sm edit" onclick="startEditKey('${encodeURIComponent(keyId)}')">Edit</button>
+            <button class="btn-sm" onclick="resetKeyDevices('${encodeURIComponent(keyId)}')">Reset Devices</button>
+            <button class="btn-sm del" onclick="deleteKey('${encodeURIComponent(keyId)}')">Delete</button>
+          </div>`;
+        box.appendChild(row);
+      });
+      document.getElementById("statActiveKeys").innerText = activeCount;
+      document.getElementById("statExpiredKeys").innerText = expiredCount;
+    }
+
+    function saveBranding() {
+      db.ref(NODE_CFG).update({
+        app_title: document.getElementById("cfgAppTitle").value.trim(),
+        float_title: document.getElementById("cfgFloatTitle").value.trim(),
+        logo_text: document.getElementById("cfgLogoText").value.trim(),
+        logo_url: document.getElementById("cfgLogoUrl").value.trim(),
+        primary_color: document.getElementById("cfgPrimaryColor").value,
+        secondary_color: document.getElementById("cfgSecondaryColor").value
+      }).then(() => showToast("Branding Saved")).catch(e => showToast("Error: " + e.message));
+    }
+    function saveMaintenance() {
+      const maintOn = document.getElementById("cfgMaintEnabled").value === "true";
+      db.ref(NODE_CFG).update({
+        maintenance_enabled: maintOn, update_lock: maintOn,
+        maintenance_title: document.getElementById("cfgMaintTitle").value.trim() || "System Update",
+        maintenance_target: document.getElementById("cfgMaintTarget").value.trim() || "Core Files",
+        maintenance_reason: document.getElementById("cfgMaintReason").value.trim() || "Server modules being upgraded",
+        update_btn_text: document.getElementById("cfgUpdateBtnText").value.trim() || "UPDATE NOW",
+        update_url: document.getElementById("cfgUpdateUrl").value.trim() || "https://t.me/XLOVEVIP_OFFICIAL"
+      }).then(() => showToast("Maintenance Saved")).catch(e => showToast("Error: " + e.message));
+    }
+    function saveLinks() {
+      db.ref(NODE_CFG).update({
+        purchase_key_url: document.getElementById("cfgPurchaseKeyUrl").value.trim(),
+        get_key_url: document.getElementById("cfgGetKeyUrl").value.trim(),
+        telegram_handle: document.getElementById("cfgTgHandle").value.trim(),
+        telegram_url: document.getElementById("cfgTgUrl").value.trim(),
+        show_buy_button: document.getElementById("cfgShowBuy").value === "true",
+        show_get_key_button: document.getElementById("cfgShowGet").value === "true",
+        login_btn_text: document.getElementById("cfgLoginBtn").value.trim(),
+        msg_login_ok: document.getElementById("cfgMsgLoginOk").value.trim()
+      }).then(() => showToast("Links Saved")).catch(e => showToast("Error: " + e.message));
+    }
+
+    function saveModForm() {
+      const title = document.getElementById("modTitle").value.trim();
+      const targetPath = document.getElementById("modTargetPath").value.trim();
+      if (!title || !targetPath) return showToast("Title & Target Path required");
+      const existingId = document.getElementById("editModId").value.trim();
+      const id = existingId || ("mod_" + Date.now());
+      const payload = {
+        title: title,
+        subtitle: document.getElementById("modSubtitle").value.trim() || targetPath,
+        source_url: document.getElementById("modSourceUrl").value.trim(),
+        local_path: document.getElementById("modLocalPath").value.trim(),
+        target_path: targetPath,
+        delete_files: document.getElementById("modDeleteFiles").value.trim(),
+        backup_path: document.getElementById("modBackupPath").value.trim(),
+        chmod: document.getElementById("modChmod").value.trim() || "0755",
+        enabled: document.getElementById("modEnabled").value === "true"
+      };
+      const ref = db.ref(NODE_MODS + "/" + id);
+      (existingId ? ref.update(payload) : ref.set(payload))
+        .then(() => { showToast(existingId ? "Switch Updated" : "Switch Added"); cancelModEdit(); })
+        .catch(e => showToast("Error: " + e.message));
+    }
+    function startEditMod(id) {
+      const m = modsCache[id]; if (!m) return;
+      document.getElementById("editModId").value = id;
+      document.getElementById("modTitle").value = m.title || "";
+      document.getElementById("modSubtitle").value = m.subtitle || "";
+      document.getElementById("modSourceUrl").value = m.source_url || "";
+      document.getElementById("modLocalPath").value = m.local_path || "";
+      document.getElementById("modTargetPath").value = m.target_path || "";
+      document.getElementById("modDeleteFiles").value = m.delete_files || "";
+      document.getElementById("modBackupPath").value = m.backup_path || "";
+      document.getElementById("modChmod").value = m.chmod || "0755";
+      document.getElementById("modEnabled").value = (m.enabled === false || m.enabled === "false") ? "false" : "true";
+      document.getElementById("modFormHeading").innerText = "Edit Switch (" + (m.title || id) + ")";
+      document.getElementById("btnSaveMod").innerText = "UPDATE SWITCH";
+      document.getElementById("btnCancelModEdit").style.display = "block";
+    }
+    function cancelModEdit() {
+      document.getElementById("editModId").value = "";
+      document.getElementById("modTitle").value = "";
+      document.getElementById("modSubtitle").value = "";
+      document.getElementById("modSourceUrl").value = "";
+      document.getElementById("modLocalPath").value = "";
+      document.getElementById("modTargetPath").value = "";
+      document.getElementById("modDeleteFiles").value = "";
+      document.getElementById("modBackupPath").value = "/sdcard/XLoveVipBackup/mod.bak";
+      document.getElementById("modChmod").value = "0755";
+      document.getElementById("modEnabled").value = "true";
+      document.getElementById("modFormHeading").innerText = "Add New Switch";
+      document.getElementById("btnSaveMod").innerText = "+ ADD SWITCH";
+      document.getElementById("btnCancelModEdit").style.display = "none";
+    }
+    function toggleMod(id, nextState) {
+      db.ref(NODE_MODS + "/" + id + "/enabled").set(nextState).then(() => showToast(nextState ? "Enabled" : "Disabled"));
+    }
+    function deleteMod(id) { db.ref(NODE_MODS + "/" + id).remove().then(() => showToast("Switch Deleted")); }
+    function generateRandomKey() {
+      let candidate = "", attempts = 0;
+      do {
+        const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+        candidate = "XLOVEVIP-" + rand + "-KEY";
+        attempts++;
+      } while (keysCache[candidate] && attempts < 10);
+      document.getElementById("keyCodeInput").value = candidate;
+    }
+    function saveKeyForm() {
+      const code = document.getElementById("keyCodeInput").value.trim();
+      const user = document.getElementById("keyUserName").value.trim() || "VIP_USER";
+      const val = parseInt(document.getElementById("keyDurationVal").value, 10) || 30;
+      const unit = document.getElementById("keyDurationUnit").value;
+      const maxDev = parseInt(document.getElementById("keyMaxDevices").value, 10) || 0;
+      const unlimited = maxDev === 0;
+      const editId = document.getElementById("editKeyOriginalId").value.trim();
+      if (!code) return showToast("Enter key");
+      const ms = unit === "hours" ? val * 3600000 : val * 86400000;
+      const expireAt = Date.now() + ms;
+      if (editId) {
+        db.ref(NODE_KEYS + "/" + editId).update({ user_name: user, expire_at: expireAt, max_devices: maxDev, unlimited_devices: unlimited })
+          .then(() => { showToast("Key Updated"); cancelKeyEdit(); });
+      } else {
+        if (keysCache[code]) return showToast("Key exists!");
+        db.ref(NODE_KEYS + "/" + code).set({
+          user_name: user, expire_at: expireAt, max_devices: maxDev,
+          unlimited_devices: unlimited, status: "active", devices: {}, device_id: "", created_at: Date.now()
+        }).then(() => { showToast("Key Created"); cancelKeyEdit(); });
+      }
+    }
+    function startEditKey(encodedKeyId) {
+      const keyId = decodeURIComponent(encodedKeyId);
+      const k = keysCache[keyId]; if (!k) return;
+      document.getElementById("editKeyOriginalId").value = keyId;
+      document.getElementById("keyCodeInput").value = keyId;
+      document.getElementById("keyCodeInput").disabled = true;
+      document.getElementById("keyUserName").value = k.user_name || "VIP_USER";
+      document.getElementById("keyMaxDevices").value = parseInt(k.max_devices || 0, 10);
+      let expMs = Number(k.expire_at || 0);
+      const remHours = expMs > Date.now() ? Math.max(1, Math.round((expMs - Date.now()) / 3600000)) : 24;
+      if (remHours % 24 === 0) {
+        document.getElementById("keyDurationUnit").value = "days";
+        document.getElementById("keyDurationVal").value = remHours / 24;
+      } else {
+        document.getElementById("keyDurationUnit").value = "hours";
+        document.getElementById("keyDurationVal").value = remHours;
+      }
+      document.getElementById("keyFormHeading").innerText = "Edit Key (" + keyId + ")";
+      document.getElementById("btnSaveKey").innerText = "UPDATE KEY";
+      document.getElementById("btnCancelKeyEdit").style.display = "block";
+    }
+    function cancelKeyEdit() {
+      document.getElementById("editKeyOriginalId").value = "";
+      document.getElementById("keyCodeInput").value = "";
+      document.getElementById("keyCodeInput").disabled = false;
+      document.getElementById("keyUserName").value = "";
+      document.getElementById("keyDurationVal").value = "30";
+      document.getElementById("keyDurationUnit").value = "days";
+      document.getElementById("keyMaxDevices").value = "0";
+      document.getElementById("keyFormHeading").innerText = "Create VIP Key";
+      document.getElementById("btnSaveKey").innerText = "+ CREATE KEY";
+      document.getElementById("btnCancelKeyEdit").style.display = "none";
+    }
+    function resetKeyDevices(encodedKeyId) {
+      const keyId = decodeURIComponent(encodedKeyId);
+      db.ref(NODE_KEYS + "/" + keyId).update({ device_id: "", device_name: "" })
+        .then(() => db.ref(NODE_KEYS + "/" + keyId + "/devices").remove())
+        .then(() => showToast("Devices Reset"));
+    }
+    function deleteKey(encodedKeyId) {
+      const keyId = decodeURIComponent(encodedKeyId);
+      if (document.getElementById("editKeyOriginalId").value === keyId) cancelKeyEdit();
+      db.ref(NODE_KEYS + "/" + keyId).remove().then(() => showToast("Key Deleted"));
+    }
+  </script>
+</body>
+</html>
