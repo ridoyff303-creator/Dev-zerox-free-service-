@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HUSSIN XMODZ</title>
+<style>
+:root{--bg:#07050d;--card:rgba(34,18,58,.62);--card2:#0f0b17;--line:rgba(176,96,255,.22);--txt:#f5f3ff;--mut:#8f84a8;
+  --acc:#b44cff;--acc2:#d26bff;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--blue:#3b82f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+input,select,textarea{font:inherit;color:var(--txt)}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hidden{display:none!important}
+.muted{color:var(--mut)}
+
+/* ───── LOGIN (same look as the login page) ───── */
+#login{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:96px 18px 28px;
+  background:linear-gradient(180deg,#170b2a 0%,#0b0614 45%,#050309 100%)}
+.lg-logo{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+  background:#120e1c;border:2px solid var(--acc);color:var(--acc);font-size:48px;font-weight:900;transform:rotate(-4deg);
+  box-shadow:0 0 50px rgba(176,96,255,.35)}
+.lg-title{margin:28px 0 0;font-size:clamp(34px,9.5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-1px;text-transform:uppercase;
+  color:#fff;text-align:center;text-shadow:0 0 24px rgba(176,96,255,.35)}
+.lg-sub{margin:10px 0 0;color:var(--mut);letter-spacing:.3em;font-size:11px;font-weight:600;text-align:center}
+.lg-card{width:100%;max-width:400px;margin-top:36px;padding:24px 20px 22px;border-radius:24px;background:linear-gradient(180deg,#14111d,#0d0a14);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lbl{display:block;color:var(--mut);letter-spacing:.18em;font-size:11px;font-weight:700;margin:2px 4px 8px}
+.lbl+.field{margin-bottom:18px}
+.field{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:14px;background:#14111d;border:1px solid rgba(255,255,255,.14);transition:.18s}
+.field:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(176,96,255,.18)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:15px;font-weight:500}
+.field input::placeholder{color:#5b5470}
+.field svg{flex:none;width:19px;height:19px;stroke:#7d7494;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye{background:none;padding:4px;display:flex}
+.eye svg{width:22px;height:22px}
+.lg-row{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 20px}
+.rem{display:flex;align-items:center;gap:10px;font-size:14px;color:#e6e0f5;cursor:pointer;user-select:none}
+.rem input{display:none}
+.rem .box{width:30px;height:30px;border-radius:9px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;opacity:.25}
+.rem input:checked+.box{opacity:1}
+.rem input:not(:checked)+.box{background:#14111d;border:1px solid rgba(255,255,255,.14);color:transparent}
+.forgot{color:var(--acc);font-size:14px;font-weight:600;cursor:pointer}
+.btn-big{width:100%;height:52px;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;letter-spacing:.2em;box-shadow:0 10px 28px rgba(176,96,255,.3)}
+.btn-big:disabled{opacity:.6;cursor:wait}
+.lg-foot{margin-top:28px;color:var(--mut);font-size:12px;text-align:center}
+.lg-foot b{color:var(--acc)}
+
+/* ───── APP SHELL ───── */
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(150px + env(safe-area-inset-bottom));position:relative;
+  background:radial-gradient(ellipse at 50% 0%,rgba(140,60,220,.35),transparent 60%),var(--bg)}
+.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px 9px;
+  background:rgba(10,6,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.05)}
+.logo{width:42px;height:42px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#c25cff,#a23cf0);color:#000;font-size:19px;font-weight:900;box-shadow:0 0 22px rgba(190,90,255,.45)}
+.ttl{min-width:0;flex:1}
+.ttl .t1{font-size:15px;font-weight:900;letter-spacing:.14em;line-height:1}
+.ttl .t2{margin-top:3px;font-size:9px;letter-spacing:.2em;color:var(--mut);font-weight:700;line-height:1.3;word-break:break-word}
+.chip{display:flex;align-items:center;gap:5px;height:32px;padding:0 9px;border-radius:11px;background:#120d1d;border:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:700;white-space:nowrap}
+.chip.green{border-color:rgba(34,197,94,.45);color:#34d870}
+.chip .n{font-family:"JetBrains Mono",monospace;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
+.iconbtn{width:34px;height:34px;border-radius:11px;background:#120d1d;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn svg{width:16px;height:16px;stroke:#c9a6ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr-chips{display:flex;gap:8px;align-items:center}
+@media(max-width:420px){.hdr-chips .chip.sync{display:none}}
+
+main{padding:12px 12px}
+.pane{display:block}
+.pane.hidden{display:none}
+
+/* cards */
+.box2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:12px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.box2 h3{margin:0;font-size:12px;letter-spacing:.14em;font-weight:900;font-family:"JetBrains Mono",monospace}
+.row-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.badge{min-width:28px;height:28px;padding:0 7px;border-radius:9px;font-size:12px;display:flex;align-items:center;justify-content:center;background:#2a1a40;border:1px solid var(--line);color:#d9b4ff;font-weight:800;font-family:"JetBrains Mono",monospace}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{position:relative;padding:12px 12px 12px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(60,28,95,.7),rgba(30,16,50,.7));border:1px solid var(--line);overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:4px;background:var(--c,#b44cff)}
+.stat .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.stat .ic svg{width:19px;height:19px;stroke:var(--c,#b44cff);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stat .num{font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:900;line-height:1}
+.stat .lab{margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--mut);font-weight:700}
+
+/* recent keys */
+.rk{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);margin-bottom:8px}
+.rk .ok{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.rk .k{font-family:"JetBrains Mono",monospace;font-weight:900;font-size:13px}
+.rk .m{margin-top:2px;color:var(--mut);font-size:11px}
+.st-ok{color:#34d870;font-weight:800}
+.st-bad{color:#ff5b6e;font-weight:800}
+.st-warn{color:#ffb020;font-weight:800}
+
+/* buttons */
+.pbtn{padding:11px 14px;border-radius:13px;font-size:12px;background:linear-gradient(90deg,#9c3cf0,#c25cff);color:#fff;font-weight:900;letter-spacing:.14em;font-family:"JetBrains Mono",monospace;box-shadow:0 12px 30px rgba(176,96,255,.35);width:100%}
+.pbtn.sm{width:auto;padding:8px 12px;font-size:11px;border-radius:10px}
+.gbtn{padding:8px 11px;border-radius:10px;background:#1a1229;border:1px solid var(--line);font-weight:800;font-size:11px;letter-spacing:.08em;font-family:"JetBrains Mono",monospace}
+.gbtn.act{background:linear-gradient(90deg,#9c3cf0,#c25cff);border-color:transparent;color:#fff}
+.dbtn{padding:8px 11px;border-radius:10px;background:#2a1218;border:1px solid #4a1d28;color:#ff8ea3;font-weight:800;font-size:11px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;margin-bottom:10px}
+.fchip{flex:none;padding:7px 10px;border-radius:11px;background:#1a1229;border:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-weight:800;font-size:11px;letter-spacing:.06em;color:#c9bfe0}
+.fchip b{color:#fff;margin-left:6px}
+.fchip.on{background:linear-gradient(90deg,#9c3cf0,#c25cff);border-color:transparent;color:#fff}
+
+/* inputs */
+.in{width:100%;height:40px;padding:0 12px;border-radius:12px;background:#0e0a16;border:1px solid rgba(255,255,255,.1);outline:0;font-size:13px}
+.in:focus{border-color:var(--acc)}
+textarea.in{height:auto;min-height:70px;padding:9px 12px;resize:vertical}
+select.in{appearance:auto}
+.flbl{display:block;margin:12px 3px 6px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;color:#8f84a8;font-weight:800}
+.flbl:first-child{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{margin:6px 4px 0;color:var(--mut);font-size:13px}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);margin-bottom:10px;font-size:13px;font-weight:700}
+.tg{position:relative;width:46px;height:26px;flex:none}
+.tg input{opacity:0;width:0;height:0;position:absolute}
+.tg span{position:absolute;inset:0;border-radius:99px;background:#1a1229;border:1px solid rgba(255,255,255,.12);transition:.2s}
+.tg span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#8c80a6;transition:.2s}
+.tg input:checked+span{background:var(--acc);border-color:var(--acc)}
+.tg input:checked+span:before{transform:translateX(20px);background:#fff}
+
+/* key cards */
+.kc{position:relative;padding:12px 12px 10px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(55,26,88,.6),rgba(24,14,40,.7));border:1px solid var(--line);margin-bottom:16px;overflow:hidden}
+.kc:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:4px;background:var(--c,#b44cff)}
+.kc .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.kc .kname{font-family:"JetBrains Mono",monospace;font-weight:900;font-size:13px;color:#d6a8ff;word-break:break-all}
+.kc .pill{padding:4px 8px;border-radius:8px;font-size:9px;font-weight:900;letter-spacing:.06em;white-space:nowrap;font-family:"JetBrains Mono",monospace;border:1px solid}
+.pill.ok{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4);color:#34d870}
+.pill.bad{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.4);color:#ff6b7a}
+.pill.warn{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#ffb020}
+.kc .lab{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--mut);letter-spacing:.14em;font-weight:700}
+.kc .val{margin-top:2px;font-size:13px;color:#eeeaf8}
+.ln{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07);font-family:"JetBrains Mono",monospace;font-size:11px}
+.ln span:first-child{color:#8f84a8}
+.ln b{font-weight:800;text-align:right}
+.kc .acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.kc .acts button{padding:7px 9px;border-radius:10px;background:#1a1229;border:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;color:#e4d6ff}
+.empty{padding:16px;text-align:center;color:var(--mut);font-size:12px}
+
+/* devices list */
+.dev{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);margin-bottom:10px}
+.dev .id{font-family:"JetBrains Mono",monospace;font-size:11px;word-break:break-all}
+.dev .t{color:var(--mut);font-size:10px;margin-top:2px}
+
+/* device locked cards */
+.lk{padding:12px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.lk .r{display:flex;align-items:center;gap:14px}
+.lk .r .ok{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.lk .r .k{font-family:"JetBrains Mono",monospace;font-weight:900;font-size:13px}
+.lk .r .m{color:var(--mut);margin-top:2px;font-size:11px}
+.lk .ln:first-of-type{margin-top:12px}
+
+/* bottom nav */
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(8,5,14,.97);border-top:1px solid rgba(255,255,255,.07);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav button{background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8f84a8;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:800;letter-spacing:.06em;position:relative;padding:4px 0}
+.bnav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bnav button.on{color:#c58cff}
+.bnav button.on:before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:52px;height:4px;border-radius:4px;background:#c25cff;box-shadow:0 0 14px #c25cff}
+.bdg{position:absolute;top:-4px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#e11d48;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:900}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#120d1d;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:14px 14px 22px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mh b{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.12em}
+.mh button{width:30px;height:30px;border-radius:9px;background:#1a1229;border:1px solid var(--line);font-size:14px}
+.mstack{display:flex;flex-direction:column;gap:7px}
+
+/* toast */
+.toast{position:fixed;left:50%;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,30px);bottom:calc(112px + env(safe-area-inset-bottom));z-index:60;width:calc(100% - 28px);max-width:492px;display:flex;align-items:center;gap:16px;
+  height:60px;padding:0 14px 0 12px;border-radius:16px;background:#16101f;border:1px solid #2e2347;overflow:hidden;transition:opacity .3s,transform .3s,visibility .3s;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#b44cff}
+.toast.err:before{background:#ef4444}
+.toast .ico{width:36px;height:36px;border-radius:11px;background:#2a1d40;display:flex;align-items:center;justify-content:center;flex:none;color:#c58cff;font-size:15px;font-weight:900}
+.toast.err .ico{background:#2a1218;color:#ff7b8a}
+.toast .msg{font-size:12px;font-weight:700;letter-spacing:.03em;word-break:break-word}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<section id="login">
+  <div class="lg-logo">F</div>
+  <h1 class="lg-title" id="loginTitle">ZX MODZ OFC</h1>
+  <p class="lg-sub">SECURE ACCESS PANEL</p>
+
+  <div class="lg-card">
+    <label class="lbl mono">EMAIL ADDRESS</label>
+    <div class="field">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      <input id="em" type="email" autocomplete="username" placeholder="admin@email.com">
+    </div>
+
+    <label class="lbl mono">PASSWORD</label>
+    <div class="field">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button class="eye" id="eye" type="button" aria-label="show password">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7d7494" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+
+    <div class="lg-row">
+      <label class="rem"><input type="checkbox" id="rem" checked><span class="box">✓</span>Remember me</label>
+      <a class="forgot" id="forgot">Forgot password?</a>
+    </div>
+
+    <button class="btn-big" id="signin">SIGN IN</button>
+  </div>
+  <p class="lg-foot">Powered by <b>FIXAMODS</b> · Firebase Auth</p>
+</section>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app" class="app hidden">
+  <header class="hdr">
+    <div class="logo">A</div>
+    <div class="ttl"><div class="t1">ABCD</div><div class="t2" id="hdrSub">ADMIN PANEL</div></div>
+    <div class="hdr-chips">
+      <div class="chip"><span class="dot"></span><span class="n" id="tH">00</span><span class="muted">h</span><span class="n" id="tM">00</span><span class="muted">m</span></div>
+      <div class="chip green sync"><span class="dot"></span>SYNC LIVE</div>
+      <button class="iconbtn" id="refresh" title="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="pane" id="t-home">
+      <div class="stats" id="stats"></div>
+      <div class="box2">
+        <div class="row-h">
+          <h3>RECENT KEYS</h3>
+          <button class="gbtn" data-act="goKeys">VIEW ALL →</button>
+        </div>
+        <div id="recent"></div>
+      </div>
+    </section>
+
+    <!-- KEYS -->
+    <section class="pane hidden" id="t-keys">
+      <div class="box2">
+        <div class="row-h"><h3>ALL LICENSE KEYS</h3><span class="badge" id="kTotal">0</span></div>
+        <input class="in" id="kSearch" placeholder="Search key, username...">
+        <div class="two" style="margin-top:12px">
+          <select class="in" id="kSort">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="expiry">Expiry soonest</option>
+            <option value="name">Name A-Z</option>
+          </select>
+          <button class="gbtn" id="kSync" style="height:54px">⟳ SYNC</button>
+        </div>
+        <div style="margin-top:12px"><button class="pbtn sm" data-act="goCreate">+ CREATE</button></div>
+      </div>
+      <div class="seg" id="filters"></div>
+      <div id="keyList"></div>
+    </section>
+
+    <!-- CREATE -->
+    <section class="pane hidden" id="t-create">
+      <div class="box2">
+        <div class="row-h">
+          <h3>CREATE NEW KEY</h3>
+          <span class="gbtn" style="pointer-events:none">FIXA_MODS</span>
+        </div>
+        <p class="muted" style="margin:0 0 14px;font-size:14px">Writes directly to <span class="mono">FIXA_MODS/{KEY}</span></p>
+
+        <label class="flbl">KEY *</label>
+        <div style="display:flex;gap:10px">
+          <input class="in mono" id="cKey" placeholder="FIXA-XXXX-XXXX" style="text-transform:uppercase">
+          <button class="gbtn" id="cGen" style="height:54px">GEN</button>
+        </div>
+        <p class="hint">A–Z, 0–9, dash &amp; underscore</p>
+
+        <label class="flbl">USERNAME *</label>
+        <input class="in" id="cUser" placeholder="User">
+
+        <label class="flbl">DURATION</label>
+        <select class="in" id="cDur">
+          <option value="3600000">1 Hour</option>
+          <option value="7200000">2 Hours</option>
+          <option value="10800000">3 Hours</option>
+          <option value="86400000" selected>1 Day</option>
+          <option value="259200000">3 Days</option>
+          <option value="604800000">7 Days</option>
+          <option value="0">Lifetime</option>
+        </select>
+
+        <label class="flbl">STATUS</label>
+        <select class="in" id="cStatus">
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="PAUSED">PAUSED</option>
+        </select>
+
+        <label class="flbl">KEY STATUS</label>
+        <select class="in" id="cKeyStatus">
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="BANNED">BANNED</option>
+        </select>
+
+        <label class="flbl">MAX DEVICES *</label>
+        <input class="in" id="cMax" type="number" min="1" value="1">
+
+        <label class="flbl">FIRST DEVICE ID</label>
+        <input class="in" id="cDev" placeholder="optional">
+
+        <div style="margin-top:22px"><button class="pbtn" id="cSave">CREATE KEY</button></div>
+      </div>
+    </section>
+
+    <!-- BRAND -->
+    <section class="pane hidden" id="t-brand">
+      <div class="seg" id="brandSeg"></div>
+
+      <div class="box2" data-sec="youtube"><div class="row-h"><h3>▶ YOUTUBE</h3></div>
+        <label class="flbl">YOUTUBE URL</label><input class="in" id="bYt" placeholder="https://youtube.com/...">
+        <div style="margin-top:14px"><button class="pbtn" data-act="saveCfg" data-e="youtubeUrl:bYt">SAVE</button></div></div>
+
+      <div class="box2" data-sec="telegram"><div class="row-h"><h3>✉ TELEGRAM</h3></div>
+        <label class="flbl">TELEGRAM URL</label><input class="in" id="bTg" placeholder="https://t.me/...">
+        <div style="margin-top:14px"><button class="pbtn" data-act="saveCfg" data-e="telegramUrl:bTg">SAVE</button></div></div>
+
+      <div class="box2" data-sec="setup"><div class="row-h"><h3>🎬 SETUP VIDEO</h3></div>
+        <label class="flbl">SETUP VIDEO URL</label><input class="in" id="bSv" placeholder="https://...">
+        <div style="margin-top:14px"><button class="pbtn" data-act="saveCfg" data-e="setupVideoUrl:bSv">SAVE</button></div></div>
+
+      <div class="box2" data-sec="support"><div class="row-h"><h3>💬 SUPPORT</h3></div>
+        <label class="flbl">SUPPORT URL</label><input class="in" id="bSp" placeholder="https://...">
+        <div style="margin-top:14px"><button class="pbtn" data-act="saveCfg" data-e="supportUrl:bSp">SAVE</button></div></div>
+
+      <div class="box2" data-sec="force"><div class="row-h"><h3>⚡ FORCE CHANNELS</h3></div>
+        <label class="flbl">ONE LINK PER LINE</label><textarea class="in" id="bFc" placeholder="https://t.me/channel1"></textarea>
+        <div style="margin-top:14px"><button class="pbtn" id="saveForce">SAVE</button></div></div>
+
+      <div class="box2" data-sec="appglobal">
+        <div class="row-h"><h3>⚙ APP GLOBAL</h3></div>
+        <label class="flbl">APP NAME</label><input class="in" id="agName" placeholder="ABCD PANEL">
+        <label class="flbl">SUBTITLE</label><input class="in" id="agSub" placeholder="PREMIUM EDITION">
+        <label class="flbl">APP LOGO</label>
+        <div style="display:flex;gap:10px;align-items:center">
+          <img id="agPrev" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#000;border:2px solid #b44cff;flex:none">
+          <input type="file" id="agLogoFile" accept="image/*" class="in" style="padding-top:9px;height:44px">
+        </div>
+        <button class="dbtn" id="agLogoClear" style="margin-top:8px">CLEAR LOGO</button>
+        <label class="flbl">DESTINATION PATH</label><input class="in" id="agDest" placeholder="/storage/emulated/0/Android/data/...">
+        <label class="sw-row">Enable Floating HUD <span class="tg"><input type="checkbox" id="agHud" checked><span></span></span></label>
+        <label class="flbl">LAUNCH BUTTON TEXT</label><input class="in" id="agLbl" placeholder="LAUNCH FREE FIRE">
+        <label class="flbl">LAUNCH PACKAGE</label><input class="in" id="agPkg" placeholder="com.dts.freefiremax">
+        <div style="margin-top:14px"><button class="pbtn" id="agSave">SAVE APP GLOBAL</button></div>
+      </div>
+
+      <div class="box2" data-sec="appglobal">
+        <div class="row-h"><h3>MOD SWITCHES</h3><span class="badge" id="swlCount">0</span></div>
+        <div id="swlList"></div>
+        <div class="two" style="margin-top:10px"><button class="gbtn" data-act="swlAdd">+ ADD</button><button class="gbtn" data-act="swlReload">RELOAD</button></div>
+        <div style="margin-top:12px"><button class="pbtn" id="swlSave">SAVE SWITCHES</button></div>
+      </div>
+
+      <div class="box2" data-sec="loginpage">
+        <div class="row-h"><h3>🔐 LOGIN PAGE</h3></div>
+        <label class="flbl">APP NAME (TITLE)</label><input class="in" id="lpTitle" placeholder="ZX MODZ OFC">
+        <label class="flbl">SUBTITLE</label><input class="in" id="lpSub" placeholder="SIGN IN TO CONTINUE">
+        <label class="flbl">BUTTON TEXT</label><input class="in" id="lpBtn" placeholder="CONTINUE">
+        <div class="two">
+          <div><label class="flbl">LOGO TOP TEXT</label><input class="in" id="lpTop" placeholder="ABCD"></div>
+          <div><label class="flbl">LOGO BOTTOM TEXT</label><input class="in" id="lpBot" placeholder="PANEL"></div>
+        </div>
+        <label class="flbl">LOGO IMAGE URL</label><input class="in" id="lpLogo" placeholder="https://...">
+        <div style="margin-top:16px"><button class="pbtn" id="saveLogin">SAVE LOGIN PAGE</button></div>
+      </div>
+
+      <div class="box2" data-sec="maint">
+        <div class="row-h"><h3>🛠 MAINTENANCE POPUP</h3></div>
+        <label class="sw-row">Enable Maintenance <span class="tg"><input type="checkbox" id="mtEn"><span></span></span></label>
+        <label class="flbl">TITLE</label><input class="in" id="mtTitle" placeholder="MAINTENANCE MODE">
+        <label class="flbl">MESSAGE</label><textarea class="in" id="mtMsg" placeholder="Message shown to users"></textarea>
+        <div class="two" style="margin-top:4px">
+          <div><label class="flbl">END TIME</label><input class="in" id="mtEnd" type="datetime-local"></div>
+          <div><label class="flbl">BUTTON TEXT</label><input class="in" id="mtBtn" placeholder="OK"></div>
+        </div>
+        <div style="margin-top:16px"><button class="pbtn" id="saveMaint">SAVE MAINTENANCE</button></div>
+      </div>
+
+      <div class="box2" data-sec="maint">
+        <div class="row-h"><h3>🚀 UPDATE POPUP</h3></div>
+        <label class="sw-row">Enable Update Popup <span class="tg"><input type="checkbox" id="upEn"><span></span></span></label>
+        <label class="sw-row">Force Update <span class="tg"><input type="checkbox" id="upForce"><span></span></span></label>
+        <div class="two">
+          <div><label class="flbl">VERSION</label><input class="in" id="upVer" placeholder="V3.0"></div>
+          <div><label class="flbl">VERSION CODE</label><input class="in" id="upCode" type="number" placeholder="30"></div>
+        </div>
+        <label class="flbl">DOWNLOAD URL</label><input class="in" id="upUrl" placeholder="https://...">
+        <label class="flbl">TITLE</label><input class="in" id="upTitle" placeholder="NEW UPDATE AVAILABLE">
+        <label class="flbl">MESSAGE</label><textarea class="in" id="upMsg" placeholder="What is new"></textarea>
+        <label class="flbl">BUTTON TEXT</label><input class="in" id="upBtn" placeholder="UPDATE NOW">
+        <div style="margin-top:16px"><button class="pbtn" id="saveUpdate">SAVE UPDATE</button></div>
+      </div>
+    </section>
+
+    <!-- MORE -->
+    <section class="pane hidden" id="t-more">
+      <div class="box2">
+        <div class="row-h"><h3>DEVICE-LOCKED KEYS</h3><span class="badge" id="lkCount">0</span></div>
+        <div id="lockList"></div>
+      </div>
+      <div class="box2">
+        <div class="row-h"><h3>ACCOUNT</h3></div>
+        <p class="muted" id="whoMail" style="margin:0 0 14px"></p>
+        <button class="dbtn" style="width:100%;padding:16px" id="logout">LOGOUT</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav">
+    <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>HOME</button>
+    <button data-tab="keys"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>KEYS<span class="bdg" id="navBadge">0</span></button>
+    <button data-tab="create"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg>CREATE</button>
+    <button data-tab="brand"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="16" cy="16" r="3"/></svg>BRAND</button>
+    <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></svg>MORE</button>
+  </nav>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="sheet">
+    <div class="mh"><b id="modalTitle"></b><button id="modalX">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="ico" id="toastIco">✓</div><div class="msg" id="toastMsg"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ───── CONFIG ───── */
+const LOGIN_TITLE = "HUSSIN007";
+const ADMIN_EMAIL hussinsheikh6@gmail.com";   // the only account allowed in
+const firebaseConfig = {
+  apiKey: "AIzaSyAQBJ-q9nwg6sw_36Zd8QxvNQhd7iMw9IA",
+  authDomain: "hussin-453af.firebaseapp.com",
+  databaseURL: "https://hussin-453af-default-rtdb.firebaseio.com",
+  projectId: "hussin-453af",
+  storageBucket: "hussin-453af.firebasestorage.app",
+  messagingSenderId: "535551146693",
+  appId: "1:535551146693:web:641d33bd506c4fa5174eac",
+  measurementId: "G-YTVJXCT7Z0"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const DURS = [["1 HOUR",3600000],["2 HOURS",7200000],["3 HOURS",10800000],["1 DAY",86400000],["3 DAYS",259200000],["7 DAYS",604800000]];
+
+let KEYS = {}, SW = {}, CFG = {}, MT = {}, UP = {}, LG = {};
+let TAB = "home", FILTER = "ALL", started = false, toastT;
+
+const TAB_SUB = {home:"ADMIN PANEL", keys:"ALL LICENSE KEYS", create:"NEW LICENSE KEY", brand:"ALL SCREENS", more:"DEVICE-LOCKED KEYS"};
+
+/* ───── toast ───── */
+function toast(msg, type) {
+  $("toastMsg").textContent = msg;
+  $("toastIco").textContent = type === "err" ? "!" : "✓";
+  $("toast").className = "toast show" + (type === "err" ? " err" : "");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => $("toast").classList.remove("show"), 2600);
+  $("toast").onclick = () => $("toast").classList.remove("show");
+}
+
+/* ───── LOGIN ───── */
+$("loginTitle").textContent = LOGIN_TITLE;
+$("em").value = ADMIN_EMAIL;
+const LMSG = {
+  "auth/invalid-credential":"Wrong email or password","auth/wrong-password":"Wrong email or password",
+  "auth/user-not-found":"Wrong email or password","auth/invalid-email":"Invalid email",
+  "auth/too-many-requests":"Too many attempts, try later","auth/network-request-failed":"Network blocked here. Open admin.html in a normal browser or Firebase Hosting, not the preview",
+  "auth/user-disabled":"Account disabled"
+};
+$("eye").onclick = () => { const p = $("pw"); p.type = p.type === "password" ? "text" : "password"; };
+$("signin").onclick = doLogin;
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("em").addEventListener("keydown", e => { if (e.key === "Enter") $("pw").focus(); });
+
+async function doLogin() {
+  const email = $("em").value.trim().toLowerCase();
+  const pw = $("pw").value;
+  if (!email || !pw) return toast("Enter email and password", "err");
+  if (email !== ADMIN_EMAIL) return toast("This email is not an admin account", "err");
+  $("signin").disabled = true; $("signin").textContent = "SIGNING IN...";
+  try {
+    await auth.setPersistence($("rem").checked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+    await auth.signInWithEmailAndPassword(email, pw);
+  } catch (e) {
+    toast(LMSG[e.code] || e.message, "err");
+  } finally {
+    $("signin").disabled = false; $("signin").textContent = "SIGN IN";
+  }
+}
+$("forgot").onclick = () => {
+  const e = $("em").value.trim();
+  if (!e) return toast("Type your email first", "err");
+  auth.sendPasswordResetEmail(e).then(() => toast("Reset link sent to " + e)).catch(x => toast(LMSG[x.code] || x.message, "err"));
+};
+$("logout").onclick = () => auth.signOut();
+$("refresh").onclick = () => { renderAll(); toast("Synced"); };
+$("kSync").onclick = () => { renderAll(); toast("Synced"); };
+
+auth.onAuthStateChanged(u => {
+  if (u && (u.email || "").toLowerCase() === ADMIN_EMAIL) {
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("whoMail").textContent = "Signed in as " + u.email + "  •  UID: " + u.uid;
+    start();
+  } else {
+    if (u) { auth.signOut(); toast("Not an admin account", "err"); }
+    $("app").classList.add("hidden");
+    $("login").classList.remove("hidden");
+  }
+});
+
+/* ───── live data ───── */
+function start() {
+  if (started) return;
+  started = true;
+  const denied = err => toast("Firebase denied access: UID rules me daalo (More tab me UID dikhega)", "err");
+  db.ref("FIXA_MODS").on("value", s => { KEYS = s.val() || {}; renderAll(); }, denied);
+  db.ref("FIXA_CONFIG/switches").on("value", s => { SW = s.val() || {}; if (!swlDirty) loadSwl(); });
+  db.ref("FIXA_CONFIG/global").on("value", s => { CFG = s.val() || {}; fillBrand(); }, denied);
+  db.ref("FIXA_CONFIG/login").on("value", s => { LG = s.val() || {}; fillBrand(); }, denied);
+  db.ref("FIXA_CONFIG/maintenance").on("value", s => { MT = s.val() || {}; fillBrand(); });
+  db.ref("FIXA_CONFIG/update").on("value", s => { UP = s.val() || {}; fillBrand(); });
+  setInterval(tickTimers, 1000);
+  tickTimers();
+}
+
+/* ───── key helpers ───── */
+function info(k) {
+  const v = KEYS[k] || {};
+  const now = Date.now();
+  const life = String(v.validity).toLowerCase() === "lifetime";
+  const exp = life ? 0 : (Number(v.validity) || 0);
+  const ks = String(v.keyStatus || "").toUpperCase();
+  const st = String(v.status || "").toUpperCase();
+  let status = "ACTIVE";
+  if (ks === "BANNED") status = "BANNED";
+  else if (ks === "DISABLED" || st === "PAUSED") status = "PAUSED";
+  else if (!life && exp && now >= exp) status = "EXPIRED";
+  const devs = v.devices ? Object.keys(v.devices) : [];
+  return { k, v, life, exp, status, devs, max: Number(v.maxDevices) || 1, user: v.username || "", created: Number(v.createdAt) || 0 };
+}
+function fmtExp(ts) {
+  const d = new Date(ts);
+  return pad(d.getDate()) + "-" + pad(d.getMonth() + 1) + "-" + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+}
+function fmtLeft(ms) {
+  if (ms <= 0) return "Expired";
+  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return h > 0 ? `${h}h ${m}m ${x}s` : `${m}m ${x}s`;
+}
+function timerText(i) {
+  if (i.life) return "Lifetime";
+  return fmtLeft(i.exp - Date.now());
+}
+const REASON = {
+  ACTIVE: "Key is active and working",
+  PAUSED: "Key paused by admin",
+  EXPIRED: "Subscription expired",
+  BANNED: "Key banned by admin"
+};
+const COLOR = {ACTIVE:"#22c55e", PAUSED:"#3b82f6", EXPIRED:"#f59e0b", BANNED:"#ef4444"};
+function stPill(s) {
+  if (s === "ACTIVE") return `<span class="pill ok">✅ KEY ACTIVE</span>`;
+  if (s === "PAUSED") return `<span class="pill warn">⏸ PAUSED</span>`;
+  if (s === "EXPIRED") return `<span class="pill warn">⌛ EXPIRED</span>`;
+  return `<span class="pill bad">⛔ BANNED</span>`;
+}
+function stClass(s) { return s === "ACTIVE" ? "st-ok" : s === "BANNED" ? "st-bad" : "st-warn"; }
+
+/* ───── render all ───── */
+function renderAll() {
+  const list = Object.keys(KEYS).map(info);
+  renderStats(list);
+  renderRecent(list);
+  renderFilters(list);
+  renderKeys(list);
+  renderLocked(list);
+  $("kTotal").textContent = list.length;
+  $("navBadge").textContent = list.length;
+  tickTimers();
+}
+
+function renderStats(list) {
+  const c = {ACTIVE:0, PAUSED:0, EXPIRED:0, BANNED:0};
+  let devices = 0;
+  list.forEach(i => { c[i.status]++; devices += i.devs.length; });
+  const card = (ic, color, n, label) =>
+    `<div class="stat" style="--c:${color}"><div class="ic">${ic}</div><div class="num">${n}</div><div class="lab">${label}</div></div>`;
+  $("stats").innerHTML =
+    card(`<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><path d="M8.5 15.5L19 5M15 5h4v4"/></svg>`, "#b44cff", list.length, "TOTAL") +
+    card(`<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`, "#22c55e", c.ACTIVE, "ACTIVE") +
+    card(`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>`, "#3b82f6", c.PAUSED, "PAUSED") +
+    card(`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`, "#ef4444", c.EXPIRED, "EXPIRED") +
+    card(`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>`, "#f59e0b", c.BANNED, "BANNED") +
+    card(`<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>`, "#a855f7", devices, "DEVICES");
+}
+
+function renderRecent(list) {
+  const top = [...list].sort((a, b) => b.created - a.created).slice(0, 5);
+  $("recent").innerHTML = top.map(i => `
+    <div class="rk">
+      <div class="ok">${i.status === "ACTIVE" ? "✅" : "⛔"}</div>
+      <div style="min-width:0">
+        <div class="k">${esc(i.k)}</div>
+        <div class="m">${esc(i.user || "-")} • ${i.devs.length}/${i.max} • <span class="${stClass(i.status)}">${i.status === "ACTIVE" ? "KEY ACTIVE" : i.status}</span></div>
+      </div>
+    </div>`).join("") || `<div class="empty">No keys yet</div>`;
+}
+
+function renderFilters(list) {
+  const cnt = s => s === "ALL" ? list.length : list.filter(i => i.status === s).length;
+  $("filters").innerHTML = ["ALL","PAUSED","ACTIVE","EXPIRED","BANNED"].map(s =>
+    `<button class="fchip ${FILTER === s ? "on" : ""}" data-act="filter" data-e="${s}">${s}<b>${cnt(s)}</b></button>`).join("");
+}
+
+function renderKeys(list) {
+  const q = $("kSearch").value.trim().toLowerCase();
+  let rows = list.filter(i => (FILTER === "ALL" || i.status === FILTER)
+    && (!q || i.k.toLowerCase().includes(q) || i.user.toLowerCase().includes(q)));
+  const sort = $("kSort").value;
+  rows.sort((a, b) => {
+    if (sort === "oldest") return a.created - b.created;
+    if (sort === "expiry") return (a.life ? Infinity : a.exp) - (b.life ? Infinity : b.exp);
+    if (sort === "name") return a.k.localeCompare(b.k);
+    return b.created - a.created;
+  });
+  $("keyList").innerHTML = rows.map(i => {
+    const k = esc(i.k);
+    return `
+    <div class="kc" style="--c:${COLOR[i.status]}">
+      <div class="top">
+        <div class="kname">${k}</div>
+        ${stPill(i.status)}
+      </div>
+      <div class="lab">USERNAME</div>
+      <div class="val">${esc(i.user || "-")}</div>
+      <div class="ln"><span>Reason</span><b class="${stClass(i.status)}">${REASON[i.status]}</b></div>
+      <div class="ln"><span>Timer</span><b class="tmr" data-exp="${i.exp}" data-life="${i.life ? 1 : 0}" data-st="${i.status}">${timerText(i)}</b></div>
+      <div class="ln"><span>Expiry</span><b>${i.life ? "Lifetime" : fmtExp(i.exp)}</b></div>
+      <div class="ln"><span>Devices</span><b>${i.devs.length} / ${i.max}</b></div>
+      <div class="acts">
+        <button data-act="view" data-k="${k}">👁 VIEW</button>
+        <button data-act="log" data-k="${k}">📈 LOG</button>
+        <button data-act="ext" data-k="${k}">⏱ EXT</button>
+        <button data-act="set" data-k="${k}">⚡ SET</button>
+        <button data-act="more" data-k="${k}">•••</button>
+      </div>
+    </div>`;
+  }).join("") || `<div class="empty">No keys found</div>`;
+}
+
+function renderLocked(list) {
+  const rows = list.filter(i => i.devs.length > 0);
+  $("lkCount").textContent = rows.length;
+  $("navBadge").textContent = list.length;
+  $("lockList").innerHTML = rows.map(i => {
+    const full = i.devs.length >= i.max;
+    return `
+    <div class="lk">
+      <div class="r">
+        <div class="ok">✅</div>
+        <div><div class="k">${esc(i.k)}</div><div class="m">${esc(i.user || "-")}</div></div>
+      </div>
+      <div class="ln"><span>Status</span><b class="${stClass(i.status)}">${i.status === "ACTIVE" ? "KEY ACTIVE" : i.status}</b></div>
+      <div class="ln"><span>Devices</span><b style="color:${full ? "#ff5b6e" : "#34d870"}">${i.devs.length} / ${i.max}</b></div>
+      <button class="pbtn" style="margin-top:12px" data-act="devs" data-k="${esc(i.k)}">MANAGE</button>
+    </div>`;
+  }).join("") || `<div class="empty">No device-locked keys</div>`;
+}
+
+/* live countdowns + header timer */
+function tickTimers() {
+  const now = Date.now();
+  document.querySelectorAll(".tmr").forEach(el => {
+    if (el.dataset.life === "1") return;
+    el.textContent = fmtLeft(Number(el.dataset.exp) - now);
+  });
+  let next = 0;
+  Object.keys(KEYS).forEach(k => {
+    const i = info(k);
+    if (i.status === "ACTIVE" && !i.life && i.exp > now && (!next || i.exp < next)) next = i.exp;
+  });
+  const left = next ? next - now : 0;
+  const s = Math.floor(left / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  $("tH").textContent = pad(h);
+  $("tM").textContent = pad(m);
+}
+
+/* ───── tabs ───── */
+function showTab(t) {
+  TAB = t;
+  ["home","keys","create","brand","more"].forEach(x => $("t-" + x).classList.toggle("hidden", x !== t));
+  document.querySelectorAll(".bnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("hdrSub").textContent = TAB_SUB[t];
+  window.scrollTo({top: 0});
+  if (t === "create") prepCreate();
+  if (t === "brand") fillBrand();
+}
+document.querySelectorAll(".bnav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$("kSearch").addEventListener("input", () => renderAll());
+$("kSort").addEventListener("change", () => renderAll());
+
+/* ───── modal ───── */
+function openModal(title, html) {
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = html;
+  $("modal").classList.remove("hidden");
+}
+function closeModal() { $("modal").classList.add("hidden"); }
+$("modalX").onclick = closeModal;
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+/* ───── CREATE ───── */
+function rnd(n) {
+  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const r = crypto.getRandomValues(new Uint8Array(n));
+  return [...r].map(x => a[x % a.length]).join("");
+}
+function genKey() { return "FIXA-" + rnd(4) + "-" + rnd(4); }
+function prepCreate() { if (!$("cKey").value) $("cKey").value = genKey(); }
+$("cGen").onclick = () => { $("cKey").value = genKey(); };
+
+$("cSave").onclick = () => {
+  const k = $("cKey").value.trim().toUpperCase();
+  const user = $("cUser").value.trim();
+  const max = Math.max(1, Number($("cMax").value) || 1);
+  const dur = Number($("cDur").value);
+  const st = $("cStatus").value;
+  const ks = $("cKeyStatus").value;
+  const dev = $("cDev").value.trim();
+  if (!/^[A-Z0-9_-]{4,40}$/.test(k)) return toast("Invalid key format", "err");
+  if (!user) return toast("Username required", "err");
+  if (KEYS[k]) return toast("Key already exists", "err");
+  const now = Date.now();
+  const obj = {
+    validity: dur ? String(now + dur) : "lifetime",
+    keyStatus: ks === "BANNED" ? "BANNED" : (st === "PAUSED" ? "DISABLED" : "ACTIVE"),
+    status: ks === "BANNED" ? "BANNED" : st,
+    username: user, maxDevices: max, createdAt: now, duration: dur
+  };
+  if (dev) obj.devices = { [dev]: now };
+  db.ref("FIXA_MODS/" + k).set(obj)
+    .then(() => { toast("Key created"); $("cKey").value = genKey(); $("cUser").value = ""; $("cDev").value = ""; showTab("keys"); })
+    .catch(e => toast(e.message, "err"));
+};
+
+/* ───── APP GLOBAL + MOD SWITCHES ───── */
+let SWL = [], swlDirty = false;
+const slugS = t => String(t).toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_|_$/g, "");
+
+function loadSwl() {
+  SWL = Object.keys(SW).map(id => {
+    const v = SW[id] || {};
+    const df = v.deleteFiles;
+    const dl = Array.isArray(df) ? df : (df ? Object.values(df) : []);
+    return { id, label: v.label || "", enabled: v.enabled !== false, url: v.url || "", path: v.path || "", del: dl.join(", ") };
+  });
+  swlDirty = false;
+  renderSwl();
+}
+function readSwlFromDom() {
+  document.querySelectorAll("#swlList [data-f]").forEach(el => {
+    const i = +el.dataset.i, f = el.dataset.f;
+    if (SWL[i]) SWL[i][f] = el.type === "checkbox" ? el.checked : el.value;
+  });
+}
+function renderSwl() {
+  $("swlList").innerHTML = SWL.map((x, i) => `
+    <div class="box2" style="padding:10px;margin-bottom:10px">
+      <div class="row-h">
+        <span class="mono muted">#${i + 1}</span>
+        <label class="tg"><input type="checkbox" data-i="${i}" data-f="enabled" ${x.enabled ? "checked" : ""}><span></span></label>
+        <button class="dbtn" data-act="swlDel" data-i="${i}">✕</button>
+      </div>
+      <label class="flbl">LABEL</label><input class="in" data-i="${i}" data-f="label" value="${esc(x.label)}">
+      <label class="flbl">ZIP URL</label><input class="in" data-i="${i}" data-f="url" value="${esc(x.url)}">
+      <label class="flbl">PATH (OPTIONAL)</label><input class="in" data-i="${i}" data-f="path" value="${esc(x.path)}">
+      <label class="flbl">DELETE FILES (comma separated)</label><input class="in" data-i="${i}" data-f="del" value="${esc(x.del)}">
+    </div>`).join("") || `<div class="empty">No mod switches yet</div>`;
+  $("swlCount").textContent = SWL.length + (SWL.length === 1 ? " SWITCH" : " SWITCHES");
+}
+$("swlList").addEventListener("input", () => { swlDirty = true; });
+$("swlList").addEventListener("change", () => { swlDirty = true; });
+
+$("swlSave").onclick = () => {
+  readSwlFromDom();
+  const obj = {}, used = new Set();
+  for (const x of SWL) {
+    const label = x.label.trim();
+    if (!label) return toast("Every switch needs a label", "err");
+    let id = slugS(x.id || label) || "switch";
+    while (used.has(id)) id += "_";
+    used.add(id);
+    const o = { label, url: x.url.trim(), path: x.path.trim(), enabled: !!x.enabled };
+    const del = x.del.split(/[,\n]+/).map(t => t.trim()).filter(Boolean);
+    if (del.length) o.deleteFiles = del;
+    obj[id] = o;
+  }
+  db.ref("FIXA_CONFIG/switches").set(obj)
+    .then(() => { swlDirty = false; toast("Switches saved"); })
+    .catch(e => toast(e.message, "err"));
+};
+
+$("agSave").onclick = () => {
+  db.ref("FIXA_CONFIG/global").update({
+    appName: $("agName").value.trim(),
+    appSubtitle: $("agSub").value.trim(),
+    destPath: $("agDest").value.trim(),
+    floatingEnabled: $("agHud").checked,
+    launchLabel: $("agLbl").value.trim(),
+    launchPackage: $("agPkg").value.trim()
+  }).then(() => toast("App global saved")).catch(e => toast(e.message, "err"));
+};
+
+$("agLogoFile").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    const S = 256, c = document.createElement("canvas");
+    c.width = S; c.height = S;
+    const m = Math.min(img.width, img.height);
+    c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+    const data = c.toDataURL("image/jpeg", 0.85).split(",")[1];
+    URL.revokeObjectURL(url);
+    if (data.length > 600000) return toast("Image too big, choose a smaller photo", "err");
+    $("agPrev").src = "data:image/jpeg;base64," + data;
+    $("agPrev").style.visibility = "visible";
+    db.ref("FIXA_CONFIG/global").update({ logoBase64: data, logoUrl: "" })
+      .then(() => toast("Logo saved")).catch(x => toast(x.message, "err"));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("Cannot read this photo, try JPG or PNG", "err"); };
+  img.src = url;
+  e.target.value = "";
+};
+$("agLogoClear").onclick = () =>
+  db.ref("FIXA_CONFIG/global").update({ logoBase64: null, logoUrl: "" })
+    .then(() => toast("Logo cleared")).catch(e => toast(e.message, "err"));
+
+/* ───── BRAND ───── */
+const SECS = [["appglobal","APP GLOBAL"],["loginpage","LOGIN PAGE"],["youtube","YOUTUBE"],["telegram","TELEGRAM"],["setup","SETUP VIDEO"],["support","SUPPORT"],["force","FORCE CHANNELS"],["maint","MAINT / UPDATE"]];
+let brandSec = "appglobal";
+function renderBrandSeg() {
+  $("brandSeg").innerHTML = SECS.map(([id, label]) =>
+    `<button class="fchip ${brandSec === id ? "on" : ""}" data-act="bsec" data-e="${id}">${label}</button>`).join("");
+  document.querySelectorAll("#t-brand [data-sec]").forEach(el => {
+    el.classList.toggle("hidden", el.dataset.sec !== brandSec);
+  });
+}
+renderBrandSeg();
+
+function setIfIdle(id, val) { const el = $(id); if (el && document.activeElement !== el) el.value = val; }
+function fillBrand() {
+  setIfIdle("agName", CFG.appName || "");
+  setIfIdle("agSub", CFG.appSubtitle || "");
+  setIfIdle("agDest", CFG.destPath || "");
+  setIfIdle("agLbl", CFG.launchLabel || "");
+  setIfIdle("agPkg", CFG.launchPackage || "");
+  $("agHud").checked = CFG.floatingEnabled !== false;
+  const prev = $("agPrev");
+  const src = CFG.logoBase64 ? "data:image/jpeg;base64," + CFG.logoBase64 : (CFG.logoUrl || "");
+  prev.src = src; prev.style.visibility = src ? "visible" : "hidden";
+  setIfIdle("lpTitle", LG.title || "");
+  setIfIdle("lpSub", LG.subtitle || "");
+  setIfIdle("lpBtn", LG.buttonText || "");
+  setIfIdle("lpTop", LG.logoTop || "");
+  setIfIdle("lpBot", LG.logoBottom || "");
+  setIfIdle("lpLogo", CFG.logoUrl || "");
+  setIfIdle("bYt", CFG.youtubeUrl || "");
+  setIfIdle("bTg", CFG.telegramUrl || "");
+  setIfIdle("bSv", CFG.setupVideoUrl || "");
+  setIfIdle("bSp", CFG.supportUrl || "");
+  setIfIdle("bFc", Array.isArray(CFG.forceChannels) ? CFG.forceChannels.join("\n") : (CFG.forceChannels || ""));
+  $("mtEn").checked = !!MT.enabled;
+  setIfIdle("mtTitle", MT.title || "");
+  setIfIdle("mtMsg", MT.message || "");
+  setIfIdle("mtBtn", MT.buttonText || "");
+  setIfIdle("mtEnd", MT.endTime ? toLocalInput(MT.endTime) : "");
+  $("upEn").checked = !!UP.enabled;
+  $("upForce").checked = !!UP.force;
+  setIfIdle("upVer", UP.version || "");
+  setIfIdle("upCode", UP.versionCode || "");
+  setIfIdle("upUrl", UP.url || "");
+  setIfIdle("upTitle", UP.title || "");
+  setIfIdle("upMsg", UP.message || "");
+  setIfIdle("upBtn", UP.buttonText || "");
+}
+function toLocalInput(ts) {
+  const d = new Date(ts);
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+
+function saveCfgField(field, id) {
+  const val = $(id).value.trim();
+  db.ref("FIXA_CONFIG/global/" + field).set(val)
+    .then(() => toast("Saved")).catch(e => toast(e.message, "err"));
+}
+$("saveLogin").onclick = () => {
+  Promise.all([
+    db.ref("FIXA_CONFIG/login").update({
+      title: $("lpTitle").value.trim(),
+      subtitle: $("lpSub").value.trim(),
+      buttonText: $("lpBtn").value.trim(),
+      logoTop: $("lpTop").value.trim(),
+      logoBottom: $("lpBot").value.trim()
+    }),
+    db.ref("FIXA_CONFIG/global").update($("lpLogo").value.trim() ? {logoUrl: $("lpLogo").value.trim(), logoBase64: null} : {logoUrl: ""})
+  ]).then(() => toast("Login page saved")).catch(e => toast(e.message, "err"));
+};
+
+$("saveForce").onclick = () => {
+  const list = $("bFc").value.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  db.ref("FIXA_CONFIG/global/forceChannels").set(list)
+    .then(() => toast("Force channels saved")).catch(e => toast(e.message, "err"));
+};
+
+$("saveMaint").onclick = () => {
+  const end = $("mtEnd").value ? new Date($("mtEnd").value).getTime() : 0;
+  db.ref("FIXA_CONFIG/maintenance").set({
+    enabled: $("mtEn").checked,
+    title: $("mtTitle").value.trim(),
+    message: $("mtMsg").value.trim(),
+    endTime: end,
+    buttonText: $("mtBtn").value.trim() || "OK"
+  }).then(() => toast("Maintenance saved")).catch(e => toast(e.message, "err"));
+};
+
+$("saveUpdate").onclick = () => {
+  const en = $("upEn").checked;
+  const force = en && $("upForce").checked;
+  db.ref("FIXA_CONFIG/update").set({
+    enabled: en,
+    force: force,
+    version: $("upVer").value.trim(),
+    versionCode: Number($("upCode").value) || 0,
+    url: $("upUrl").value.trim(),
+    title: $("upTitle").value.trim(),
+    message: $("upMsg").value.trim(),
+    buttonText: $("upBtn").value.trim() || "UPDATE NOW"
+  }).then(() => toast("Update saved")).catch(e => toast(e.message, "err"));
+};
+
+/* ───── ACTIONS ───── */
+function setKeyStatus(k, status) {
+  const map = {
+    ACTIVE: {keyStatus:"ACTIVE", status:"ACTIVE"},
+    PAUSED: {keyStatus:"DISABLED", status:"PAUSED"},
+    BANNED: {keyStatus:"BANNED", status:"BANNED"}
+  };
+  return db.ref("FIXA_MODS/" + k).update(map[status]);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act, k = b.dataset.k, d = b.dataset.d, arg = b.dataset.e;
+
+  if (act === "goKeys") return showTab("keys");
+  if (act === "goCreate") return showTab("create");
+  if (act === "filter") { FILTER = arg; return renderAll(); }
+  if (act === "bsec") { brandSec = arg; renderBrandSeg(); return; }
+  if (act === "saveCfg") { const [f, id] = arg.split(":"); return saveCfgField(f, id); }
+  if (act === "swlAdd") { readSwlFromDom(); SWL.push({id:"", label:"", enabled:true, url:"", path:"", del:""}); swlDirty = true; renderSwl(); return; }
+  if (act === "swlReload") { loadSwl(); return toast("Reloaded"); }
+  if (act === "swlDel") { readSwlFromDom(); SWL.splice(+b.dataset.i, 1); swlDirty = true; renderSwl(); return; }
+
+  if (act === "view") {
+    const i = info(k);
+    openModal("KEY DETAILS", `<div class="mstack">
+      <div class="ln"><span>Key</span><b class="mono">${esc(i.k)}</b></div>
+      <div class="ln"><span>Username</span><b>${esc(i.user || "-")}</b></div>
+      <div class="ln"><span>Status</span><b class="${stClass(i.status)}">${i.status}</b></div>
+      <div class="ln"><span>Expiry</span><b>${i.life ? "Lifetime" : fmtExp(i.exp)}</b></div>
+      <div class="ln"><span>Devices</span><b>${i.devs.length} / ${i.max}</b></div>
+      <div class="ln"><span>Created</span><b>${i.created ? fmtExp(i.created) : "-"}</b></div>
+    </div>`);
+  }
+
+  if (act === "log") {
+    const v = KEYS[k] || {};
+    const entries = Object.keys(v.devices || {}).map(id => {
+      const t = v.devices[id];
+      return `<div class="dev"><div><div class="id">${esc(id)}</div><div class="t">${typeof t === "number" ? fmtExp(t) : "-"}</div></div></div>`;
+    }).join("");
+    openModal("DEVICE LOG", entries || `<div class="empty">No device activity yet</div>`);
+  }
+
+  if (act === "ext") {
+    const i = info(k);
+    if (i.life) return toast("Lifetime key", "err");
+    openModal("EXTEND KEY", `<p class="muted" style="margin:0 0 12px">Adds time from the current expiry (or from now if already expired).</p><div class="mstack">` +
+      DURS.map(([l, ms]) => `<button class="pbtn" data-act="extgo" data-k="${esc(k)}" data-e="${ms}">+ ${l}</button>`).join("") +
+      `</div>`);
+  }
+
+  if (act === "extgo") {
+    const i = info(k);
+    const base = Math.max(i.exp, Date.now());
+    db.ref("FIXA_MODS/" + k + "/validity").set(String(base + Number(arg)))
+      .then(() => { toast("Key extended"); closeModal(); });
+  }
+
+  if (act === "set") {
+    const i = info(k);
+    openModal("SET KEY", `
+      <label class="flbl">USERNAME</label><input class="in" id="sUser" value="${esc(i.user)}">
+      <label class="flbl">STATUS</label>
+      <select class="in" id="sStatus">
+        <option value="ACTIVE" ${i.status === "ACTIVE" || i.status === "EXPIRED" ? "selected" : ""}>ACTIVE</option>
+        <option value="PAUSED" ${i.status === "PAUSED" ? "selected" : ""}>PAUSED</option>
+        <option value="BANNED" ${i.status === "BANNED" ? "selected" : ""}>BANNED</option>
+      </select>
+      <label class="flbl">MAX DEVICES</label><input class="in" id="sMax" type="number" min="1" value="${i.max}">
+      <div style="margin-top:18px"><button class="pbtn" data-act="saveSet" data-k="${esc(k)}">SAVE</button></div>`);
+  }
+
+  if (act === "saveSet") {
+    const status = $("sStatus").value;
+    const max = Math.max(1, Number($("sMax").value) || 1);
+    const user = $("sUser").value.trim();
+    db.ref("FIXA_MODS/" + k).update({ username: user, maxDevices: max })
+      .then(() => setKeyStatus(k, status))
+      .then(() => { toast("Key updated"); closeModal(); })
+      .catch(e => toast(e.message, "err"));
+  }
+
+  if (act === "more") {
+    openModal("KEY ACTIONS", `<div class="mstack">
+      <button class="gbtn" data-act="copy" data-k="${esc(k)}">COPY KEY</button>
+      <button class="gbtn" data-act="reset" data-k="${esc(k)}">RESET DEVICES</button>
+      <button class="dbtn" data-act="del" data-k="${esc(k)}">DELETE KEY</button>
+    </div>`);
+  }
+
+  if (act === "copy") navigator.clipboard.writeText(k).then(() => toast("Key copied"));
+
+  if (act === "reset") {
+    if (confirm("Reset all devices for " + k + "?"))
+      db.ref("FIXA_MODS/" + k + "/devices").remove().then(() => { toast("Devices reset"); closeModal(); });
+  }
+
+  if (act === "del") {
+    if (confirm("Delete key " + k + "?"))
+      db.ref("FIXA_MODS/" + k).remove().then(() => { toast("Key deleted"); closeModal(); });
+  }
+
+  if (act === "devs") {
+    const i = info(k);
+    const rows = i.devs.map(id => {
+      const t = KEYS[k].devices[id];
+      return `<div class="dev"><div><div class="id">${esc(id)}</div><div class="t">${typeof t === "number" ? fmtExp(t) : "-"}</div></div>
+        <button class="dbtn" data-act="rmdev" data-k="${esc(k)}" data-d="${esc(id)}">REMOVE</button></div>`;
+    }).join("");
+    openModal("MANAGE DEVICES", `<p class="muted" style="margin:0 0 12px">${esc(k)} • ${i.devs.length} / ${i.max}</p>` + (rows || `<div class="empty">No devices</div>`) +
+      `<div style="margin-top:14px"><button class="dbtn" style="width:100%" data-act="reset" data-k="${esc(k)}">RESET ALL DEVICES</button></div>`);
+  }
+
+  if (act === "rmdev") {
+    db.ref("FIXA_MODS/" + k + "/devices/" + d).remove().then(() => toast("Device removed"));
+  }
+});
+</script>
+</body>
+</html>
