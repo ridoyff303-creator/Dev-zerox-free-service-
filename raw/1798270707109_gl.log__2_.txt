@@ -1,0 +1,205 @@
+Root My Android
+time: Fri Nov 27 10:53:47 GMT+06:00 2026
+model: RMX3941
+android: 16
+firmware: RMX3941_16.0.5.1310(EX01)
+kernel: 6.6.118-android15-8-o-ga8027a191504-4k
+
+found ko_target: /vendor/lib64/libbinderdebug.so
+=== setup ===
+encap port: 47895
+spi: 0x6398da67
+ksud staged to: /data/user_de/0/rmi.x/ksud
+
+=== exploit ===
+* ko android15-6.6 (7896 bytes)
+* patch #1 (crash_dump64 ← splicehelper, 1360 bytes)
+0 ...
+512 ...
+1024 ...
+patched 1360 bytes to /apex/com.android.runtime/bin/crash_dump64+0x0
+patch #1 verify FAILED: page cache not modified
+***FAILED***: failed to patch files
+
+=== cleanup ===
+* cache dropped: /apex/com.android.runtime/bin/crash_dump64
+
+=== exploit failed: Смотрите подробности ниже ===
+
+result code: 3
+dfm0: false
+dfm1: false
+
+--- app logcat (latest 1000 lines) ---
+--------- beginning of main
+11-27 10:53:44.548  8786  8786 E rmi.x   : Unknown bits set in runtime_flags: 0x40000000
+11-27 10:53:44.548  8786  8786 I rmi.x   : Using generational CollectorTypeCMC GC.
+11-27 10:53:44.601  8786  8786 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-27 10:53:44.620  8786  8786 D OplusActivityThreadExtImpl: java.lang.NoSuchMethodException: dalvik.system.VMRuntime.SupressionGC [int, int]
+11-27 10:53:44.624  8786  8786 I OneTrace: Mark active for pid=8786? true
+11-27 10:53:44.624  8786  8796 D cutils-dev: properties changed in otrace_seq_number_changed!
+11-27 10:53:44.625  8786  8786 D cutils-dev: otrace_set_tracing_enabled? true tag:0
+11-27 10:53:44.702  8786  8796 D OplusActivityManager: get AMS extension: android.os.BinderProxy@e18aa19
+11-27 10:53:44.718  8786  8796 D OplusAppHeapManager: java.lang.NoSuchMethodException: dalvik.system.VMRuntime.updateProcessValue [int, int, int]
+11-27 10:53:44.719  8786  8796 D SurfaceSyncGroup: preCreateSurfaceSyncGroupTimerThread
+11-27 10:53:44.734  8786  8786 D CompactWindowAppManager: initCompactApplicationInfo CompactMode: , NormalMode: 
+--------- beginning of system
+11-27 10:53:44.737  8786  8786 V Configuration: Updating configuration, locales updated from [] to [en_BD]
+11-27 10:53:44.738  8786  8786 D OplusScrollToTopManager: setIsInWhiteList false
+11-27 10:53:44.739  8786  8786 D OplusViewDebugManager: OplusViewDebugManager Constructor android.view.debug.OplusViewDebugManager@81ee4bf [mHasViewDebugProperty true] [mHasMsgDebugProperty false] [DEBUG false] [EXTRAINFOENABLE false] [LIGHT_OS true]
+11-27 10:53:44.747  8786  8786 W libc    : Access denied finding property "ro.odm.prev.product.name"
+11-27 10:53:44.748  8786  8786 W libc    : Access denied finding property "ro.vendor.oplus.gundam"
+11-27 10:53:44.759  8786  8786 I rmi.x   : Could not load runtime generated app image: Boot image checksum mismatch (0xf241bbcf != 0x2ae18ad5) in image /data/user/0/rmi.x/cache/oat_primary/arm64/base.art
+11-27 10:53:44.761  8786  8786 D nativeloader: Configuring clns-9 for other apk /data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/lib/arm64:/data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/rmi.x
+11-27 10:53:44.775  8786  8786 I rmi.x   : AssetManager2(0xb400007889470128) locale list changing from [] to [en-BD]
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment: Currently set values for:
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment: rmi.x is not listed in per-application setting
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment: ANGLE allowlist from config: 
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment: rmi.x is not listed in ANGLE allowlist or settings, returning default
+11-27 10:53:44.785  8786  8786 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-27 10:53:44.792  8786  8786 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+11-27 10:53:44.815  8786  8786 D OplusGraphicsEvent: OplusGraphicsEventListener create now!
+11-27 10:53:44.817  8786  8786 D OplusGraphicsEvent: addEventListener success!
+11-27 10:53:44.818  8786  8786 E [UAH_CLIENT]: uahInit enter
+11-27 10:53:44.825  8786  8786 W rmi.x   : AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+11-27 10:53:44.826  8786  8786 I [UAH_CLIENT]: UahGetFeatureStatus enter
+11-27 10:53:44.832  8786  8786 D nativeloader: Load libpowerhalwrap_jni.so using system ns (caller=/system_ext/framework/mediatek-framework.jar): ok
+11-27 10:53:44.832  8786  8786 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-27 10:53:44.832  8786  8786 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-27 10:53:44.832  8786  8786 I M-ProMotion: M-ProMotion is disabled
+11-27 10:53:44.993  8786  8786 I HWUI    : SupportApps size 0
+11-27 10:53:44.994  8786  8786 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+11-27 10:53:44.995  8786  8786 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+11-27 10:53:44.995  8786  8786 E SchedAssist: open sharedFd failed with error=No such file or directory
+11-27 10:53:44.995  8786  8786 E SchedAssist: open sharedFd failed with error=No such file or directory
+11-27 10:53:44.995  8786  8786 E SchedAssist: open sharedFd failed with error=Permission denied
+11-27 10:53:44.995  8786  8786 E SchedAssist: open sharedFd failed with error=Permission denied
+11-27 10:53:44.999  8786  8786 I rmi.x   : AssetManager2(0xb4000078471fed28) locale list changing from [] to [en-BD]
+11-27 10:53:44.999  8786  8786 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+11-27 10:53:45.002  8786  8822 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+11-27 10:53:45.003  8786  8822 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+11-27 10:53:45.003  8786  8822 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-27 10:53:45.007  8786  8822 D vulkan  : searching for layers in '/data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/lib/arm64'
+11-27 10:53:45.008  8786  8822 D vulkan  : searching for layers in '/data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/base.apk!/lib/arm64-v8a'
+11-27 10:53:45.008  8786  8822 D colorx  : I can't find colorx layer , let's enumerate colorx layers first.
+11-27 10:53:45.018  8786  8786 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+11-27 10:53:45.019  8786  8822 D MMUD    : mtk_memory_debug_init rmi.x 0xb400007852ca2740
+11-27 10:53:45.019  8786  8786 I rmi.x   : AssetManager2(0xb40000783428b328) locale list changing from [] to [en-BD]
+11-27 10:53:45.027  8786  8835 E rmi.x   : setpriority success to 100 : mali-cmar-backend
+11-27 10:53:45.033  8786  8822 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+11-27 10:53:45.035  8786  8822 D ExtensionsLoader: Opened libeglextimpl.so
+11-27 10:53:45.036  8786  8822 D PreCache: [IPreCacheRus]loadRUSConfigs#102 failed to transact: -22 prc:rmi.x
+11-27 10:53:45.057  8786  8786 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+11-27 10:53:45.074  8786  8786 E OplusPredictiveBackController:  NoSuchMethodException 
+11-27 10:53:45.074  8786  8786 E OplusPredictiveBackController:  NoSuchMethodException 
+11-27 10:53:45.074  8786  8786 E OplusPredictiveBackController:  NoSuchMethodException 
+11-27 10:53:45.074  8786  8786 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application df.root.MainActivity@4edae9f sdk: 36
+11-27 10:53:45.074  8786  8786 D OplusPredictiveBackController: initPredictiveBackConfig for df.root.MainActivity@4edae9f initPredictiveBackConfig mShouldInterceptKeyEvent false
+11-27 10:53:45.075  8786  8786 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application df.root.MainActivity@4edae9f sdk: 36
+11-27 10:53:45.079  8786  8786 I oplus.android.OplusFrameworkFactoryImpl: Unknow feature:IOplusTextViewRTLUtilForUG
+11-27 10:53:45.089  8786  8786 E OplusCustomizeRestrictionManager: sInstance is null, start a new sInstance
+11-27 10:53:45.103  8786  8786 D OplusInputMethodUtil: init sDebug to false, init sDebugIme to false, init sAlwaysOn to false
+11-27 10:53:45.103  8786  8786 D OplusInputMethodUtil: updateDebugToClass InputMethodManager.DEBUG = false
+11-27 10:53:45.103  8786  8786 D OplusInputMethodUtil: updateDebugToClass ImeFocusController.DEBUG = false
+11-27 10:53:45.103  8786  8786 D OplusInputMethodUtil: updateDebugToClass OnBackInvokedDispatcher.DEBUG = false
+11-27 10:53:45.103  8786  8786 D OplusInputMethodUtil: updateDebugToClass InsetsController.DEBUG = false
+11-27 10:53:45.103  8786  8786 D OplusInputMethodUtil: updateDebugToClass BaseInputConnection.DEBUG = false
+11-27 10:53:45.121  8786  8786 D ScrollOptimizationHelper: can't find the config file for optimizaiton
+11-27 10:53:45.122  8786  8786 D ScrollOptimizationHelper: will not debug for debug is false
+11-27 10:53:45.124  8786  8826 D MMUD    : get_leak_baseline 3246391296
+11-27 10:53:45.269  8786  8786 I Quality : InflateViewInfo:193779153,androidx.constraintlayout.widget.ConstraintLayout
+11-27 10:53:45.274  8786  8786 D CompatChangeReporter: Compat change id reported: 377864165; UID 10510; state: ENABLED
+11-27 10:53:45.276  8786  8786 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+11-27 10:53:45.335  8786  8786 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application df.root.MainActivity@4edae9f sdk: 36
+11-27 10:53:45.337  8786  8786 D ActivityThread: ComponentInfo{rmi.x/df.root.MainActivity} checkFinished=false 2
+11-27 10:53:45.337  8786  8786 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+11-27 10:53:45.342  8786  8786 V AutofillClientController: onActivityPostResumed()
+11-27 10:53:45.342  8786  8786 V AutofillClientController: onActivityPostResumed(): Relayout fix enabled
+11-27 10:53:45.342  8786  8786 V AutofillClientController: forResume(): Not attempting refill.
+11-27 10:53:45.344  8786  8786 I SurfaceFactory: [static] sSurfaceFactory = com.mediatek.view.impl.SurfaceFactoryImpl@3ccaaf
+11-27 10:53:45.358  8786  8786 D WindowManager: Add to mViews: com.android.internal.policy.DecorView{39560a7 I.E...... R.....ID 0,0-0,0 alpha=1.0 viewInfo = }[MainActivity],pkg= rmi.x
+11-27 10:53:45.359  8786  8786 W HWUI    : Unknown dataspace 0
+11-27 10:53:45.359  8786  8822 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+11-27 10:53:45.363  8786  8822 D ExtensionsLoader: Opened libhwuiextimpl.so
+11-27 10:53:45.364  8786  8822 D skia    : setRusSupported enable 0
+11-27 10:53:45.367  8786  8805 I PowerHalWrapper: PowerHalWrapper.getInstance 
+11-27 10:53:45.388  8786  8786 D ViewRootImplExtImpl: onDisplayChanged -1 for VRI android.view.ViewRootImpl@42d6043
+11-27 10:53:45.390  8786  8786 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+11-27 10:53:45.392  8786  8786 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+11-27 10:53:45.393  8786  8786 E OplusBracketLog: [OplusViewMirrorManager] updateHostViewRootIfNeeded, not support android.view.ViewRootImpl@42d6043
+11-27 10:53:45.394  8786  8786 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application df.root.MainActivity@4edae9f sdk: 36
+11-27 10:53:45.399  8786  8786 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application df.root.MainActivity@4edae9f sdk: 36
+11-27 10:53:45.427  8786  8786 D ViewRootImplExtImpl: wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=0, residentWS=false, scenario=0, bounds=Rect(0, 0 - 1080, 2400), relayoutAsync=false, flags=0, newFlags=1258291200, title=rmi.x/df.root.MainActivity
+11-27 10:53:45.455  8786  8786 D VRI[MainActivity]: relayoutWindow result, sizeChanged:true, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1080, 2400), mLastSurfaceSize:Point(0, 0), mWidth:-1, mHeight:-1, requestedWidth:1080, requestedHeight:2400, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1080,2400] display=[0,0][1080,2400] parentFrame=[0,0][0,0]}, relayoutAsync:false, mSyncSeqId:0
+11-27 10:53:45.456  8786  8786 W VRI[MainActivity]: updateBlastSurfaceIfNeeded, surfaceSize:Point(1080, 2400), lastSurfaceSize:Point(0, 0), format:-1, blastBufferQueue:null
+11-27 10:53:45.457  8786  8786 E rmi.x   : [perfctl] 8786 8786 FPSGO ver:0
+11-27 10:53:45.458  8786  8786 E rmi.x   : [perfctl] 0 0 0 0
+11-27 10:53:45.458  8786  8786 D BufferQueueConsumer: [](id:225200000000,api:0,p:-1,c:8786) connect: controlledByApp=false
+11-27 10:53:45.458  8786  8786 D BufferQueueConsumer: [VRI[MainActivity]#0(BLAST Consumer)0](id:225200000000,api:0,p:-1,c:8786) setMaxAcquiredBufferCount: 4
+11-27 10:53:45.482  8786  8786 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=rmi.x/df.root.MainActivity)/@0x55baf68,currentBufferRatio=1.0,desiredRatio=1.0
+11-27 10:53:45.494  8786  8786 I Quality : UISlowBinder:257603229
+11-27 10:53:45.500  8786  8822 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+11-27 10:53:45.550  8786  8822 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+11-27 10:53:45.551  8786  8822 D BLASTBufferQueue: [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1080x2400 mFrameNumber=1 applyTransaction=true mTimestamp=189019648856(auto) mPendingTransactions.size=0 graphicBufferId=37735582662661 transform=0
+11-27 10:53:45.553  8786  8822 D VRI[MainActivity]: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true syncBuffer=false
+11-27 10:53:45.553  8786  8822 D ExtensionsLoader: createInstance(64bit) : createExtendedFactory
+11-27 10:53:45.554  8786  8822 D ExtensionsLoader: Opened libSchedAssistExtImpl.so
+11-27 10:53:45.555  8786  8786 D VRI[MainActivity]: draw finished. seqId=0
+11-27 10:53:45.565  8786  8786 W VRI[MainActivity]: handleResized, msg:, frameChanged:false, configChanged:false, displayChanged:false, attachedFrameChanged:false, compatScaleChanged:false, pendingDragResizing=false
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [FRTCConfigManager]: initFrameRateConfig: 
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [FRTCConfigManager]: 	levelsFor120hz: [120, 60]
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [FRTCConfigManager]: 	thresholdsFor120hz: [200]
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [FRTCConfigManager]: 	levelsFor90hz: [90]
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [FRTCConfigManager]: 	thresholdsFor90hz: []
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [FRTCConfigManager]: FRTCConfigManager: FRTC_CAPABILITY = 120, package name = rmi.x, WINDOW_ANIMATION_SPEED_RATE = 10, SCROLL_ANIMATION_SPEED_RATE = 20, PACKAGE_ENABLE = false
+11-27 10:53:45.569  8786  8786 I DynamicFramerate [DynamicFrameRateController]: init info: mPackageName = rmi.x, mIsEnabled = false
+11-27 10:53:45.577  8786  8903 D LibMBrainProxy: Init Paramters
+11-27 10:53:45.581  8786  8799 I HWUI    : Davey! duration=742ms; Flags=1, FrameTimelineVsyncId=29893, IntendedVsync=188303410205, Vsync=188858256105, InputEventId=0, HandleInputStart=188862056856, AnimationStart=188862058703, PerformTraversalsStart=188862320856, DrawStart=188951315395, FrameDeadline=188323410205, FrameStartTime=188861208010, FrameInterval=11096918, WorkloadTarget=20000000, SyncQueued=188963481164, SyncStart=188963596626, IssueDrawCommandsStart=188964060241, SwapBuffers=189018850395, FrameCompleted=189045890164, DequeueBufferDuration=144616, QueueBufferDuration=1049846, GpuCompleted=189045890164, SwapBuffersCompleted=189022353779, DisplayPresentTime=0, CommandSubmissionCompleted=189018850395, 
+11-27 10:53:45.585  8786  8822 D VRI[MainActivity]: Received frameCommittedCallback lastAttemptedDrawFrameNum=3 didProduceBuffer=true syncBuffer=false
+11-27 10:53:45.585  8786  8786 D VRI[MainActivity]: draw finished. seqId=0
+11-27 10:53:45.670  8786  8786 D VRI[MainActivity]: onFocusEvent true
+11-27 10:53:45.686  8786  8786 D InsetsController: hide(ime(), fromIme=false)
+11-27 10:53:45.686  8786  8786 I ImeTracker: rmi.x:a740dade: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 10:53:46.387  8786  8786 E IJankManager: slideSceneEnd unknown scene 1000 mScene:-1
+11-27 10:53:46.388  8786  8786 V AutofillManager: requestHideFillUi(null): anchor = null
+11-27 10:53:46.396  8786  8786 D ViewExtract: [OplusViewExtractManager] OplusViewExtractManager init rmi.x
+11-27 10:53:46.422  8786  8786 D OplusInputMethodManagerInternal: get inputMethodManager extension: com.android.internal.view.IInputMethodManager$Stub$Proxy@46a439d
+11-27 10:53:46.422  8786  8786 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+11-27 10:53:46.671  8786  8801 D OplusScrollToTopManager: rmi.x/df.root.MainActivity,This com.android.internal.policy.DecorView{39560a7 V.E...... R....... 0,0-1080,2400 aid=0 alpha=1.0 viewInfo = }[MainActivity] change focus to true
+11-27 10:53:46.939  8786  8786 E IJankManager: slideSceneEnd unknown scene 1000 mScene:-1
+11-27 10:53:46.939  8786  8786 V AutofillManager: requestHideFillUi(null): anchor = null
+11-27 10:53:47.054  8786  8786 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+11-27 10:53:47.055  8786  8786 D ViewRootImplExtImpl: the up motion event handled by client, just return
+11-27 10:53:47.072  8786  8786 D Vibrator: SystemVibrator Created
+11-27 10:53:47.492  8786  8786 E IJankManager: slideSceneEnd unknown scene 1000 mScene:-1
+11-27 10:53:47.492  8786  8786 V AutofillManager: requestHideFillUi(null): anchor = null
+11-27 10:53:47.558  8786  8786 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+11-27 10:53:47.559  8786  8786 D ViewRootImplExtImpl: the up motion event handled by client, just return
+11-27 10:53:47.614  8786  8875 D nativeloader: Load /data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/lib/arm64/libexp.so using class loader ns clns-9 (caller=/data/app/~~xO_LeUAVL9v1O5k0ruaPEA==/rmi.x-BR4VsRpvX5qtIJ8oImNm6g==/base.apk): ok
+11-27 10:53:47.615  8786  8875 I dfroot  : found ko_target: /vendor/lib64/libbinderdebug.so
+11-27 10:53:47.616  8786  8875 I dfroot  : === setup ===
+11-27 10:53:47.642  8786  8786 D OplusViewDebugManager: OplusViewDebugManager Constructor android.view.debug.OplusViewDebugManager@357bf72 [mHasViewDebugProperty true] [mHasMsgDebugProperty false] [DEBUG false] [EXTRAINFOENABLE false] [LIGHT_OS true]
+11-27 10:53:47.642  8786  8786 D OplusViewDebugManager: OplusViewDebugManager Constructor android.view.debug.OplusViewDebugManager@cdd6fc3 [mHasViewDebugProperty true] [mHasMsgDebugProperty false] [DEBUG false] [EXTRAINFOENABLE false] [LIGHT_OS true]
+11-27 10:53:47.650  8786  9063 I PowerHalMgrImpl: perfLockAcq is supported. 
+11-27 10:53:47.669  8786  8822 E rmi.x   : legacy_receive_flag: 1
+11-27 10:53:47.669  8786  8822 D rmi.x   : /proc/perfmgr_sbe/sbe_ioctl not exists: No such file or directory
+11-27 10:53:47.707  8786  8875 I dfroot  : encap port: 47895
+11-27 10:53:47.739  8786  8875 I dfroot  : spi: 0x6398da67
+11-27 10:53:47.883  8786  8875 D IpSecTransform: Added Transform with Id 3
+11-27 10:53:48.139  8786  8875 I dfroot  : ksud staged to: /data/user_de/0/rmi.x/ksud
+11-27 10:53:48.139  8786  8875 I dfroot  : 
+11-27 10:53:48.140  8786  8875 I dfroot  : === exploit ===
+11-27 10:53:48.140  8786  8875 I dfroot  : * ko android15-6.6 (7896 bytes)
+11-27 10:53:48.140  8786  8875 I dfroot  : * patch #1 (crash_dump64 ← splicehelper, 1360 bytes)
+11-27 10:53:48.323  8786  8875 I dfroot  : 0 ...
+11-27 10:53:48.326  8786  8875 I dfroot  : 512 ...
+11-27 10:53:48.370  8786  8875 I dfroot  : 1024 ...
+11-27 10:53:48.373  8786  8875 I dfroot  : patched 1360 bytes to /apex/com.android.runtime/bin/crash_dump64+0x0
+11-27 10:53:48.373  8786  8875 I dfroot  : patch #1 verify FAILED: page cache not modified
+11-27 10:53:48.403  8786  8875 I dfroot  : ***FAILED***: failed to patch files
+11-27 10:53:48.403  8786  8875 I dfroot  : === cleanup ===
+11-27 10:53:48.403  8786  8875 I dfroot  : * cache dropped: /apex/com.android.runtime/bin/crash_dump64
+11-27 10:53:48.403  8786  8875 D IpSecTransform: Removing Transform with Id 3
+11-27 10:53:48.416  8786  8875 I dfroot  : === exploit failed: Смотрите подробности ниже ===
