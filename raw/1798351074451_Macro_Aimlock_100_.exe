@@ -1,0 +1,4 @@
+"Intent launchi = getPackageManager().getLaunchIntentForPackage(\\\"FreeFire}=VELOCIDADE}=CURSOR~[9990 () [VELOCIDADE DO CURSOR]\"\\); if (launchi != null)
+{
+startVelocidadeDoCursorActivity(launchi);
+}"
