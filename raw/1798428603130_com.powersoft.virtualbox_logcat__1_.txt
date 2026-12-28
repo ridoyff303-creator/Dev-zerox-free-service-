@@ -1,0 +1,123 @@
+--------- beginning of main
+09-18 17:17:32.697 24786 24786 D ForceDarkHelper: updateByCheckExcludeList: pkg: com.powersoft.virtualbox activity: com.powersoft.virtualbox.ui.auth.LoginActivity@ca7ccd2
+09-18 17:17:32.768 24786 24786 I chatty  : uid=12381(com.powersoft.virtualbox) identical 25 lines
+09-18 17:17:32.775 24786 24786 D ForceDarkHelper: updateByCheckExcludeList: pkg: com.powersoft.virtualbox activity: com.powersoft.virtualbox.ui.auth.LoginActivity@ca7ccd2
+09-18 17:17:32.803 24786 24786 D ForceDarkHelper: updateByCheckExcludeList: pkg: com.powersoft.virtualbox activity: com.powersoft.virtualbox.ui.auth.LoginActivity@ca7ccd2
+09-18 17:17:32.823 24786 24786 I chatty  : uid=12381(com.powersoft.virtualbox) identical 8 lines
+09-18 17:17:32.824 24786 24786 D ForceDarkHelper: updateByCheckExcludeList: pkg: com.powersoft.virtualbox activity: com.powersoft.virtualbox.ui.auth.LoginActivity@ca7ccd2
+--------- beginning of system
+09-18 17:17:32.934 24786 24786 W Activity: Slow Operation: Activity com.powersoft.virtualbox/.ui.auth.LoginActivity onCreate took 669ms
+09-18 17:17:32.944 24786 24786 I SurfaceFactory: [static] sSurfaceFactory = com.mediatek.view.impl.SurfaceFactoryImpl@4f20140
+09-18 17:17:32.967 24786 24786 I PowerHalWrapper: PowerHalWrapper.getInstance 
+09-18 17:17:32.973 24786 24786 D ViewRootImpl[LoginActivity]: hardware acceleration = true , fakeHwAccelerated = false, sRendererDisabled = false, forceHwAccelerated = false, sSystemRendererDisabled = false
+09-18 17:17:32.982 24786 24786 D libMEOW : applied 0 plugin for [com.powersoft.virtualbox].
+09-18 17:17:32.984 24786 24786 I InputTransport: Create ARC handle: 0xd929deb0
+09-18 17:17:32.984 24786 24786 V PhoneWindow: DecorView setVisiblity: visibility = 0, Parent = android.view.ViewRootImpl@95f16c, this = DecorView@4eee335[LoginActivity]
+09-18 17:17:32.985 24786 24786 W Looper  : Slow Looper main: Activity com.powersoft.virtualbox/.ui.auth.LoginActivity is 328ms late (wall=909ms running=371ms ClientTransaction{ callbacks=[android.app.servertransaction.LaunchActivityItem] lifecycleRequest=android.app.servertransaction.ResumeActivityItem }) because of 2 msg, msg 2 took 324ms (seq=2 running=222ms runnable=5ms io=52ms reclaim=5ms late=8ms h=android.app.ActivityThread$H w=110)
+09-18 17:17:32.985 24786 24786 W Looper  : Slow Looper main: Activity com.powersoft.virtualbox/.ui.auth.LoginActivity is 1238ms late (wall=0ms running=0ms ClientTransaction{ callbacks=[android.app.servertransaction.TopResumedActivityChangeItem] }) because of 3 msg, msg 2 took 324ms (seq=2 running=222ms runnable=5ms io=52ms reclaim=5ms late=8ms h=android.app.ActivityThread$H w=110), msg 3 took 909ms (seq=3 running=371ms runnable=4ms io=123ms reclaim=9ms late=328ms h=android.app.ActivityThread$H w=159)
+09-18 17:17:32.985 24786 24786 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+09-18 17:17:33.058 24786 24786 D VirtualSpoof: [spoof] ro.product.device = oriole
+09-18 17:17:33.059 24786 24811 D libMEOW : applied 0 plugin for [com.powersoft.virtualbox].
+09-18 17:17:33.060 24786 24811 I GPUD    : @gpudInitialize: successfully initialized with GL, dbg=0 mmdump_dbg=0 mmpath_dbg=0
+09-18 17:17:33.060 24786 24811 D VirtualSpoof: [spoof] ro.hardware = qcom
+09-18 17:17:33.060 24786 24811 D VirtualSpoof: [spoof] ro.product.board = lahaina
+09-18 17:17:33.102 24786 24811 D Surface : Surface::connect(this=0xd9288800,api=1)
+09-18 17:17:33.116 24786 24811 D Surface : Surface::setBufferCount(this=0xd9288800,bufferCount=3)
+09-18 17:17:33.117 24786 24811 D Surface : Surface::allocateBuffers(this=0xd9288800)
+09-18 17:17:33.153 24786 24811 W Gralloc3: mapper 3.x is not supported
+09-18 17:17:33.155 24786 24811 D VirtualSpoof: [spoof] ro.hardware = qcom
+09-18 17:17:33.155 24786 24811 D VirtualSpoof: [spoof] ro.product.board = lahaina
+09-18 17:17:33.156 24786 24811 E ion     : ioctl c0044901 failed with code -1: Invalid argument
+09-18 17:17:33.297 24786 24811 I OpenGLRenderer: Davey! duration=1246ms; Flags=1, IntendedVsync=395429787015347, Vsync=395430737015366, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=395430751552258, AnimationStart=395430751604642, PerformTraversalsStart=395430751654181, DrawStart=395430883245027, SyncQueued=395430897810873, SyncStart=395430927356719, IssueDrawCommandsStart=395430928348950, SwapBuffers=395431020880796, FrameCompleted=395431062748027, DequeueBufferDuration=0, QueueBufferDuration=40875000, 
+09-18 17:17:33.298 24786 24786 W Looper  : Slow Looper main: doFrame is 964ms late because of 3 msg, msg 1 took 324ms (seq=2 running=222ms runnable=5ms io=52ms reclaim=5ms late=8ms h=android.app.ActivityThread$H w=110), msg 2 took 909ms (seq=3 running=371ms runnable=4ms io=123ms reclaim=9ms late=328ms h=android.app.ActivityThread$H w=159)
+09-18 17:17:33.299 24786 24811 D VirtualSpoof: [spoof] ro.kernel.qemu = 0
+09-18 17:17:33.302 24786 24786 W Looper  : Slow Looper main: doFrame is 308ms late because of 19 msg, msg 1 took 312ms (seq=5 running=77ms io=6ms late=964ms h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver)
+09-18 17:17:34.612 24786 24811 W RenderInspector: QueueBuffer time out on com.powersoft.virtualbox/com.powersoft.virtualbox.ui.auth.LoginActivity, count=1, avg=40 ms, max=40 ms.
+09-18 17:17:38.156 24786 24900 D ProfileInstaller: Skipping profile installation for com.powersoft.virtualbox
+09-18 17:17:39.903 24786 24804 I soft.virtualbo: ProcessProfilingInfo new_methods=35 is saved saved_to_disk=1 resolve_classes_delay=8000
+09-18 17:17:45.891 24786 24786 I Timeline: Timeline: Activity_launch_request time:395443657
+09-18 17:17:46.826 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:17:46.827 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:17:48.706 24786 24811 D Surface : Surface::disconnect(this=0xd9288800,api=1)
+09-18 17:17:53.526 24786 24786 V PhoneWindow: DecorView setVisiblity: visibility = 4, Parent = android.view.ViewRootImpl@95f16c, this = DecorView@4eee335[LoginActivity]
+09-18 17:17:53.530 24786 24811 I GED     : ged_boost_gpu_freq, level 100, eOrigin 2, final_idx 2, oppidx_max 2, oppidx_min 0
+09-18 17:18:01.982 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:18:01.983 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:18:16.826 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:18:16.827 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:18:32.022 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:18:32.023 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:18:46.857 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:18:46.859 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:19:02.050 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:19:02.051 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:19:16.860 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:19:16.861 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:19:32.091 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:19:32.092 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:19:46.891 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:19:46.892 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:19:49.633 24786 24786 V PhoneWindow: DecorView setVisiblity: visibility = 0, Parent = android.view.ViewRootImpl@95f16c, this = DecorView@4eee335[LoginActivity]
+09-18 17:19:49.661 24786 24786 D VirtualSpoof: [spoof] ro.product.device = oriole
+09-18 17:19:49.662 24786 24811 D Surface : Surface::connect(this=0xd9288800,api=1)
+09-18 17:19:49.664 24786 24811 D Surface : Surface::setBufferCount(this=0xd9288800,bufferCount=3)
+09-18 17:19:49.665 24786 24811 D Surface : Surface::allocateBuffers(this=0xd9288800)
+09-18 17:19:54.467 24786 24786 D ViewRootImpl: [TouchInput][ViewRootImpl] KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x48, repeatCount=0, eventTime=395572226, downTime=395572226, deviceId=-1, source=0x101, displayId=-1 }
+09-18 17:19:54.674 24786 24786 D ViewRootImpl: [TouchInput][ViewRootImpl] KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x68, repeatCount=0, eventTime=395572438, downTime=395572226, deviceId=-1, source=0x101, displayId=-1 }
+09-18 17:19:56.308 24786 24786 D ViewRootImpl: [TouchInput][ViewRootImpl] KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x48, repeatCount=0, eventTime=395574069, downTime=395574069, deviceId=-1, source=0x101, displayId=-1 }
+09-18 17:19:56.405 24786 24786 D ViewRootImpl: [TouchInput][ViewRootImpl] KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x48, repeatCount=0, eventTime=395574168, downTime=395574069, deviceId=-1, source=0x101, displayId=-1 }
+09-18 17:19:56.989 24786 24811 D Surface : Surface::disconnect(this=0xd9288800,api=1)
+09-18 17:19:57.003 24786 24786 V PhoneWindow: DecorView setVisiblity: visibility = 4, Parent = android.view.ViewRootImpl@95f16c, this = DecorView@4eee335[LoginActivity]
+09-18 17:19:57.028 24786 24786 D View    : [Warning] assignParent to null: this = DecorView@4eee335[LoginActivity]
+09-18 17:19:57.028 24786 24786 I InputTransport: Destroy ARC handle: 0xd929deb0
+09-18 17:19:57.037 24786 24811 I GED     : ged_boost_gpu_freq, level 100, eOrigin 2, final_idx 2, oppidx_max 2, oppidx_min 0
+09-18 17:20:02.132 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:20:02.133 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:20:16.893 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:20:16.894 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:20:32.170 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:20:32.172 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:20:46.922 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:20:46.923 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:21:02.201 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:21:02.202 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:21:16.922 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:21:16.923 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:21:32.242 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:21:32.242 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:21:46.950 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:21:46.950 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:22:02.283 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:22:02.284 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:22:16.950 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:22:16.951 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:22:32.298 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:22:32.300 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:22:46.978 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:22:46.978 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:23:02.341 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:23:02.342 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:23:16.980 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:23:16.980 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:23:32.382 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:23:32.384 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:23:47.006 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:23:47.007 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:24:02.406 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:24:02.407 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:24:17.007 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:24:17.008 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:24:32.448 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:24:32.449 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:24:47.038 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:24:47.038 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:25:02.475 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:25:02.476 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:25:17.038 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:25:17.039 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:25:32.482 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:25:32.483 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
+09-18 17:25:47.066 22429 22429 D CrashMonitor: Performing periodic health check...
+09-18 17:25:47.067 22429 22429 D CrashMonitor: Health check completed - Memory: 0,9%, Threads: 13
+09-18 17:26:02.522 24786 24786 D CrashMonitor: Performing periodic health check...
+09-18 17:26:02.522 24786 24786 D CrashMonitor: Health check completed - Memory: 1,2%, Threads: 18
