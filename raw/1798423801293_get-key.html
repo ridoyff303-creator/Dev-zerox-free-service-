@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATHXO ADMIN — Get 24-Hour License Key</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(180deg, #EBF3FE 0%, #DBEAFE 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #0F172A; }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 24px; padding: 36px; max-width: 440px; width: 92%; box-shadow: 0 12px 32px rgba(15, 27, 53, 0.08); text-align: center; }
+    .badge { display: inline-block; background: #E9FBF0; color: #16A34A; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { margin: 0 0 8px; font-size: 24px; color: #0F1B35; }
+    h1 span { color: #1D63ED; }
+    p { color: #64748B; font-size: 14px; line-height: 1.5; }
+    button { width: 100%; height: 48px; border: 0; border-radius: 12px; background: #1D63ED; color: #FFF; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 16px; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .key-box { margin-top: 18px; padding: 14px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; font-family: ui-monospace, monospace; font-size: 18px; font-weight: 700; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">24-Hour License API</div>
+    <h1>ATHXO <span>KEY PORTAL</span></h1>
+    <p>Click the button below to request an automatic 1-Day (24 Hours) license key from the ATHXO ADMIN backend.</p>
+    <button id="getKeyBtn">GET KEY (24 HOURS)</button>
+    <div id="keyBox" class="key-box"></div>
+    <p id="statusMsg"></p>
+  </div>
+  <script>
+    const API_BASE = "https://us-central1-gen-lang-client-0677264640.cloudfunctions.net/api";
+    const btn = document.getElementById("getKeyBtn");
+    const box = document.getElementById("keyBox");
+    const status = document.getElementById("statusMsg");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      status.textContent = "Generating 24-hour key...";
+      try {
+        const token = "web_" + Math.random().toString(36).slice(2, 12);
+        const res = await fetch(API_BASE + "/api/v1/keys/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestToken: token, sourceDomain: location.hostname || "direct", fingerprint: navigator.userAgent.slice(0, 64) })
+        });
+        const data = await res.json();
+        if (data.ok && data.key) {
+          box.style.display = "block";
+          box.textContent = data.key;
+          status.textContent = "Valid for " + data.durationHours + " hours. Copy this key into your client.";
+        } else {
+          status.textContent = "Error: " + (data.error || "Unable to generate key");
+        }
+      } catch (err) {
+        status.textContent = "Deploy Cloud Functions first to activate the public web endpoint.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
