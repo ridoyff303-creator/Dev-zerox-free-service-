@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PHANTOM // PRO COMMAND CENTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #060608;
+            --bg-card: #0E0E11;
+            --bg-raised: #16161B;
+            --border: #282832;
+            --text-primary: #F4F4F6;
+            --text-sec: #9494A0;
+            --text-muted: #585864;
+            --accent: #F0F0F0;
+            --accent-text: #060608;
+            --success: #22C55E;
+            --danger: #FF5252;
+            --danger-bg: rgba(255, 82, 82, 0.12);
+            --warning: #FFB020;
+            --info: #38BDF8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Rajdhani', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .chamfer {
+            clip-path: polygon(
+                10px 0, calc(100% - 10px) 0, 
+                100% 10px, 100% calc(100% - 10px), 
+                calc(100% - 10px) 100%, 10px 100%, 
+                0 calc(100% - 10px), 0 10px
+            );
+        }
+
+        .chamfer-sm {
+            clip-path: polygon(
+                6px 0, calc(100% - 6px) 0, 
+                100% 6px, 100% calc(100% - 6px), 
+                calc(100% - 6px) 100%, 6px 100%, 
+                0 calc(100% - 6px), 0 6px
+            );
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 13, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-ring {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            padding: 2px;
+            background: conic-gradient(from 0deg, #fff, #333, #fff);
+            animation: spinSlow 8s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #080808;
+            animation: spinReverse 8s linear infinite;
+        }
+
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+
+        .brand h1 {
+            font-size: 19px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .status-pill {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--warning);
+            border-radius: 50%;
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 16px auto;
+            padding: 0 14px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #121216, #0B0B0E);
+            border: 1px solid var(--border);
+            padding: 10px 4px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-lbl {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(14, 14, 17, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 9px;
+        }
+
+        .card-title {
+            font-size: 13.5px;
+            letter-spacing: 2px;
+            color: var(--text-sec);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-sec);
+            letter-spacing: 1.2px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 11px 13px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            color: var(--accent-text);
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: transform 0.12s, background 0.2s;
+        }
+
+        .btn:hover { background: #FFFFFF; }
+        .btn:active { transform: scale(0.97); }
+
+        .btn-sec {
+            background: var(--bg-raised);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-sec:hover { background: #222229; }
+
+        .btn-info {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--info);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .btn-info:hover { background: rgba(56, 189, 248, 0.25); }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            width: auto;
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid rgba(255, 82, 82, 0.35);
+        }
+        .btn-danger:hover { background: rgba(255, 82, 82, 0.25); }
+
+        /* Switch */
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-raised);
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .tactical-switch {
+            position: relative;
+            width: 46px;
+            height: 24px;
+            background: #26262D;
+            cursor: pointer;
+            transition: 0.25s;
+            clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+        }
+
+        .tactical-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #6E6E78;
+            transition: 0.25s;
+        }
+
+        .tactical-switch.on { background: var(--accent); }
+        .tactical-switch.on::after { left: 25px; background: var(--accent-text); }
+
+        /* Image Uploader */
+        .logo-uploader {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--bg-raised);
+            padding: 12px;
+            border: 1px dashed var(--border);
+            margin-bottom: 14px;
+        }
+
+        .logo-preview {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #080808;
+            border: 2px solid var(--accent);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        /* List Items */
+        .item-card {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            padding: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            animation: slideUp 0.2s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .badge-active { background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid var(--success); }
+        .badge-banned { background: rgba(255, 82, 82, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+        .badge-info { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); border: 1px solid var(--border); }
+
+        .item-meta {
+            font-size: 12.5px;
+            color: var(--text-sec);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            word-break: break-all;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Filter Pills in Key Management */
+        .filter-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .filter-pill {
+            flex: 1;
+            padding: 7px;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            color: var(--text-sec);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .filter-pill.active {
+            background: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        /* Bottom Navigation (6 Dedicated Tabs) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 12, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid #1E1E24;
+            display: flex;
+            height: 68px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            position: relative;
+            transition: 0.2s;
+            gap: 4px;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-item.active { color: var(--accent); }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 24px;
+            height: 2.5px;
+            background: var(--accent);
+            box-shadow: 0 0 8px #fff;
+        }
+
+        .tab-page { display: none; }
+        .tab-page.active { display: block; animation: fadeIn 0.22s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Tactical Modal Dialog (Confirm & Edit) */
+        #modalBackdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        #modalBackdrop.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            width: 100%;
+            max-width: 420px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 22px;
+            transform: scale(0.92);
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+        }
+
+        #modalBackdrop.show .modal-box { transform: scale(1); }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            color: var(--text-sec);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .modal-btns {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Floating Toast */
+        #toast {
+            position: fixed;
+            bottom: 82px;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            background: #16161B;
+            border: 1px solid var(--success);
+            color: #fff;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 9999;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            white-space: nowrap;
+        }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- HEADER -->
+<header>
+    <div class="brand">
+        <div class="logo-ring">
+            <img id="headerLogo" src="https://via.placeholder.com/80/171719/FFFFFF?text=P" alt="Logo">
+        </div>
+        <div>
+            <h1 id="headerTitle">PHANTOM</h1>
+            <span style="font-size:9.5px; color:var(--text-sec); letter-spacing:2px; font-weight:700;">ADMIN CONSOLE</span>
+        </div>
+    </div>
+    <div class="header-actions">
+        <button class="icon-btn chamfer-sm" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+        <div class="status-pill chamfer-sm">
+            <div class="dot" id="connDot"></div>
+            <span id="connText">CONNECTING</span>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LIVE TELEMETRY STATS -->
+    <div class="stats-grid">
+        <div class="stat-card chamfer-sm">
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-lbl">TOTAL KEYS</div>
+        </div>
+        <div class="stat-card chamfer-sm">
+            <div class="stat-val" style="color:var(--success)" id="statActive">0</div>
+            <div class="stat-lbl">ACTIVE</div>
+        </div>
+        <div class="stat-card chamfer-sm">
+            <div class="stat-val" style="color:var(--warning)" id="statDevices">0</div>
+            <div class="stat-lbl">DEVICES</div>
+        </div>
+        <div class="stat-card chamfer-sm">
+            <div class="stat-val" style="color:#38BDF8" id="statFeatures">0</div>
+            <div class="stat-lbl">SWITCHES</div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 1: DEDICATED KEY MANAGEMENT ==================== -->
+    <div id="page-keys" class="tab-page active">
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">KEY GENERATOR</span>
+                <button class="btn btn-sec btn-sm chamfer-sm" onclick="sfx('click'); generateRandomKey()">AUTO GENERATE</button>
+            </div>
+
+            <label>LICENSE KEY</label>
+            <input type="text" id="newKey" class="mono" placeholder="PHTM-XXXX-XXXX-XXXX">
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div>
+                    <label>VALIDITY DURATION</label>
+                    <select id="validityDays" onchange="sfx('click')">
+                        <option value="1">1 Day (24 Hours)</option>
+                        <option value="3">3 Days</option>
+                        <option value="7">7 Days (1 Week)</option>
+                        <option value="15">15 Days</option>
+                        <option value="30" selected>30 Days (1 Month)</option>
+                        <option value="365">1 Year</option>
+                        <option value="lifetime">Lifetime (∞)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>MAX DEVICES</label>
+                    <input type="number" id="maxDevices" value="1" min="1" max="9999">
+                </div>
+            </div>
+
+            <button class="btn chamfer-sm" onclick="createKey()">CREATE & ACTIVATE KEY</button>
+        </div>
+
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">KEY MANAGEMENT LIST</span>
+                <button class="btn btn-danger btn-sm chamfer-sm" onclick="deleteAllExpiredKeys()">CLEAN EXPIRED</button>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-pill active chamfer-sm" onclick="setKeyFilter('ALL', this)">ALL</div>
+                <div class="filter-pill chamfer-sm" onclick="setKeyFilter('ACTIVE', this)">ACTIVE</div>
+                <div class="filter-pill chamfer-sm" onclick="setKeyFilter('BANNED', this)">BANNED</div>
+            </div>
+
+            <input type="text" id="searchKey" placeholder="Search by key, device model or validity..." onkeyup="renderKeys()">
+            <div id="keysList"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: FEATURE SWITCHES (FEATURES TAB) ==================== -->
+    <div id="page-switches" class="tab-page">
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">ADD NEW FEATURE SWITCH</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div>
+                    <label>SWITCH ID (UNIQUE)</label>
+                    <input type="text" id="featId" class="mono" placeholder="e.g. aimbot_head">
+                </div>
+                <div>
+                    <label>BADGE TAG</label>
+                    <select id="featBadge" onchange="sfx('click')">
+                        <option value="SAFE">SAFE</option>
+                        <option value="RISK">RISK</option>
+                        <option value="VIP">VIP</option>
+                        <option value="">NONE</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>DISPLAY TITLE</label>
+            <input type="text" id="featLabel" placeholder="e.g. AIMLOCK PRO">
+
+            <label>DESCRIPTION</label>
+            <input type="text" id="featDesc" placeholder="e.g. Auto headshot & recoil control">
+
+            <label>ZIP DOWNLOAD URL (MEDIAFIRE / GITHUB RAW / DIRECT)</label>
+            <input type="text" id="featUrl" placeholder="https://www.mediafire.com/file/...">
+
+            <label>EXTRACT TARGET PATH</label>
+            <input type="text" id="featPath" class="mono" value="/sdcard/Android/data/com.dts.freefireth/files/">
+
+            <label>FILES TO DELETE ON OFF (COMMA SEPARATED - OPTIONAL)</label>
+            <input type="text" id="featDeleteFiles" class="mono" placeholder="e.g. config.dat, aim.so">
+
+            <label>SUB-SWITCHES / CHILDREN (COMMA SEPARATED - OPTIONAL)</label>
+            <input type="text" id="featChildren" placeholder="e.g. Neck Lock, Chest Lock, Smooth Aim">
+
+            <button class="btn chamfer-sm" onclick="addFeature()">DEPLOY FEATURE SWITCH</button>
+        </div>
+
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">UPLOADED SWITCHES LIST (EDIT / DELETE)</span>
+            </div>
+            <div id="featuresList"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: MOD PACKAGES (MANAGE TAB) ==================== -->
+    <div id="page-packages" class="tab-page">
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">ADD MOD PACKAGE (MANAGE TAB)</span>
+            </div>
+            <label>PACKAGE NAME</label>
+            <input type="text" id="jobName" placeholder="e.g. OBB BYPASS V3">
+            <label>SHORT DESCRIPTION</label>
+            <input type="text" id="jobDesc" placeholder="e.g. Anti-blacklist main file">
+            <label>ZIP URL (MEDIAFIRE / DIRECT)</label>
+            <input type="text" id="jobUrl" placeholder="https://...">
+            <label>DESTINATION PATH</label>
+            <input type="text" id="jobPath" class="mono" value="/sdcard/Android/data/com.dts.freefireth/files/">
+            <button class="btn chamfer-sm" onclick="addModJob()">UPLOAD MOD PACKAGE</button>
+        </div>
+
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">UPLOADED PACKAGES LIST (EDIT / DELETE)</span>
+            </div>
+            <div id="modJobsList"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 4: NOTIFICATIONS & UPDATE NOTES ==================== -->
+    <div id="page-notifs" class="tab-page">
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">SEND IN-APP NOTIFICATION (BELL ICON)</span>
+            </div>
+            <label>NOTIFICATION TITLE</label>
+            <input type="text" id="notifTitle" placeholder="e.g. SERVER UPDATED">
+            <label>MESSAGE BODY</label>
+            <textarea id="notifMsg" rows="2" placeholder="Write notification message..."></textarea>
+            <button class="btn chamfer-sm" onclick="sendNotification()">SEND NOTIFICATION</button>
+
+            <div style="margin-top:16px;" id="notifsList"></div>
+        </div>
+
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">POST UPDATE NOTE (MANAGE TAB)</span>
+            </div>
+            <label>UPDATE TITLE</label>
+            <input type="text" id="updNoteTitle" placeholder="e.g. PATCH V2.4 RELEASED">
+            <label>CHANGELOG / DETAILS</label>
+            <textarea id="updNoteDesc" rows="2" placeholder="• Fixed crash&#10;• Added new bypass"></textarea>
+            <button class="btn chamfer-sm" onclick="postUpdateNote()">PUBLISH UPDATE NOTE</button>
+
+            <div style="margin-top:16px;" id="updatesList"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 5: BRANDING & CUSTOM IMAGE ==================== -->
+    <div id="page-branding" class="tab-page">
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">CUSTOM APP LOGO & IDENTITY</span>
+            </div>
+
+            <label>UPLOAD CUSTOM LOGO IMAGE (AUTO SYNC TO LOGIN & HOME)</label>
+            <div class="logo-uploader chamfer-sm">
+                <img id="logoPreview" class="logo-preview" src="https://via.placeholder.com/100/171719/FFFFFF?text=LOGO" alt="Preview">
+                <div style="flex:1;">
+                    <input type="file" id="logoFileInput" accept="image/*" style="margin-bottom:8px; padding:8px;" onchange="handleImageUpload(event)">
+                    <button class="btn btn-danger btn-sm chamfer-sm" onclick="resetLogoToDefault()">RESET DEFAULT SKULL</button>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div>
+                    <label>APP NAME</label>
+                    <input type="text" id="cfgAppName" placeholder="PHANTOM">
+                </div>
+                <div>
+                    <label>UNLOCK BUTTON TEXT</label>
+                    <input type="text" id="cfgBtnText" placeholder="UNLOCK">
+                </div>
+            </div>
+
+            <label>LOGIN SUBTITLE / EDITION</label>
+            <input type="text" id="cfgEdition" placeholder="NO ACCOUNT. NO PASSWORD. JUST YOUR KEY.">
+
+            <label>KEY INPUT HINT</label>
+            <input type="text" id="cfgHintText" placeholder="PHTM-XXXX-XXXX-XXXX">
+
+            <label>TARGET GAME PACKAGE</label>
+            <select id="cfgGamePkg" onchange="sfx('click')">
+                <option value="com.dts.freefireth">Free Fire (com.dts.freefireth)</option>
+                <option value="com.dts.freefiremax">Free Fire MAX (com.dts.freefiremax)</option>
+            </select>
+
+            <button class="btn chamfer-sm" onclick="saveBranding()">SAVE BRANDING & LOGO</button>
+        </div>
+
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">SOCIAL LINKS & FORCE JOIN</span>
+            </div>
+            <label>TELEGRAM URL</label>
+            <input type="text" id="cfgTelegram" placeholder="https://t.me/yourchannel">
+
+            <label>YOUTUBE URL</label>
+            <input type="text" id="cfgYoutube" placeholder="https://youtube.com/@yourchannel">
+
+            <div class="switch-row chamfer-sm">
+                <div>
+                    <div style="font-weight:700; font-size:13.5px;">FORCE YOUTUBE SUBSCRIBE</div>
+                    <div style="font-size:11px; color:var(--text-sec);">Redirect user to YouTube before login</div>
+                </div>
+                <div class="tactical-switch" id="swForceYt" onclick="toggleSwitch(this)"></div>
+            </div>
+
+            <div class="switch-row chamfer-sm">
+                <div>
+                    <div style="font-weight:700; font-size:13.5px;">FORCE TELEGRAM JOIN</div>
+                    <div style="font-size:11px; color:var(--text-sec);">Redirect user to Telegram before login</div>
+                </div>
+                <div class="tactical-switch" id="swForceTg" onclick="toggleSwitch(this)"></div>
+            </div>
+
+            <button class="btn chamfer-sm" onclick="saveSocialConfig()">SAVE LINKS & FORCE RULES</button>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 6: SYSTEM CONTROL ==================== -->
+    <div id="page-system" class="tab-page">
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">MAINTENANCE MODE</span>
+            </div>
+
+            <div class="switch-row chamfer-sm">
+                <div>
+                    <div style="font-weight:700; font-size:13.5px; color:var(--warning);">ENABLE MAINTENANCE LOCK</div>
+                    <div style="font-size:11px; color:var(--text-sec);">Blocks all users from entering the app</div>
+                </div>
+                <div class="tactical-switch" id="swMaint" onclick="toggleSwitch(this)"></div>
+            </div>
+
+            <label>MAINTENANCE MESSAGE</label>
+            <input type="text" id="maintMsg" placeholder="Server is under maintenance. Back soon.">
+
+            <label>ESTIMATED RETURN TIME</label>
+            <input type="text" id="maintEnd" placeholder="e.g. 2 Hours / 10:00 PM">
+
+            <button class="btn chamfer-sm" onclick="saveMaintenance()">UPDATE MAINTENANCE</button>
+        </div>
+
+        <div class="card chamfer">
+            <div class="card-header">
+                <span class="card-title">IN-APP APK AUTO UPDATE</span>
+            </div>
+
+            <div class="switch-row chamfer-sm">
+                <div>
+                    <div style="font-weight:700; font-size:13.5px;">FORCE APP UPDATE DIALOG</div>
+                    <div style="font-size:11px; color:var(--text-sec);">Auto-downloads & installs APK from MediaFire</div>
+                </div>
+                <div class="tactical-switch" id="swUpdate" onclick="toggleSwitch(this)"></div>
+            </div>
+
+            <label>UPDATE TITLE</label>
+            <input type="text" id="updTitle" placeholder="NEW UPDATE AVAILABLE">
+
+            <label>UPDATE MESSAGE</label>
+            <input type="text" id="updMsg" placeholder="New anti-ban update is live. Update now.">
+
+            <label>MEDIAFIRE APK LINK</label>
+            <input type="text" id="updUrl" placeholder="https://www.mediafire.com/file/...">
+
+            <button class="btn chamfer-sm" onclick="saveUpdateConfig()">DEPLOY APP UPDATE</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION (6 DEDICATED TABS) -->
+<nav class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab('keys', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        <span>KEYS</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('switches', this)">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="16" cy="12" r="2"/></svg>
+        <span>SWITCHES</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('packages', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>PACKAGES</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('notifs', this)">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>NOTIFY</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('branding', this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>BRAND</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('system', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>SYSTEM</span>
+    </div>
+</nav>
+
+<!-- CUSTOM TACTICAL DIALOG (FOR CONFIRMATION & EDIT FORMS) -->
+<div id="modalBackdrop">
+    <div class="modal-box chamfer">
+        <div class="modal-title" id="modalTitle">CONFIRM ACTION</div>
+        <div class="modal-body" id="modalBody">Are you sure?</div>
+        <div class="modal-btns">
+            <button class="btn btn-sec btn-sm chamfer-sm" onclick="closeModal()">CANCEL</button>
+            <button class="btn btn-sm chamfer-sm" id="modalConfirmBtn">SAVE</button>
+        </div>
+    </div>
+</div>
+
+<!-- FLOATING TOAST -->
+<div id="toast">ACTION COMPLETED</div>
+
+<script>
+    // =========================================================================
+    // FIREBASE CONFIGURATION (abcd-panel)
+    // =========================================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmNUszJyD-JWytr-eeAy677hf3_WSxpYQ",
+  authDomain: "panel-7bb3b.firebaseapp.com",
+  databaseURL: "https://panel-7bb3b-default-rtdb.firebaseio.com",
+  projectId: "panel-7bb3b",
+  storageBucket: "panel-7bb3b.firebasestorage.app",
+  messagingSenderId: "183587142269",
+  appId: "1:183587142269:web:05e8a8ba974f8caf6acf14",
+  measurementId: "G-L2TMTND16W"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // =========================================================================
+    // TACTICAL SOUND ENGINE
+    // =========================================================================
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundToggleBtn').innerText = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) sfx('click');
+    }
+
+    function sfx(type) {
+        if (!soundEnabled) return;
+        try {
+            initAudio();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(850, now);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.045);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                osc.start(now);
+                osc.stop(now + 0.045);
+            } else if (type === 'tab') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                osc.start(now);
+                osc.stop(now + 0.06);
+            } else if (type === 'success') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, now);
+                osc.frequency.setValueAtTime(880, now + 0.07);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(110, now + 0.18);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                osc.start(now);
+                osc.stop(now + 0.18);
+            }
+        } catch (e) {}
+    }
+
+    // =========================================================================
+    // CUSTOM TACTICAL DIALOG & TOAST
+    // =========================================================================
+    function showCustomModal(title, htmlContent, confirmText, isDanger, onConfirm) {
+        sfx('click');
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalBody').innerHTML = htmlContent;
+        const btn = document.getElementById('modalConfirmBtn');
+        btn.innerText = confirmText || 'SAVE';
+        btn.className = isDanger ? 'btn btn-danger btn-sm chamfer-sm' : 'btn btn-sm chamfer-sm';
+        
+        btn.onclick = () => {
+            if (onConfirm) {
+                const shouldClose = onConfirm();
+                if (shouldClose !== false) closeModal();
+            } else {
+                closeModal();
+            }
+        };
+
+        const backdrop = document.getElementById('modalBackdrop');
+        backdrop.style.display = 'flex';
+        setTimeout(() => backdrop.classList.add('show'), 10);
+    }
+
+    function closeModal() {
+        sfx('click');
+        const backdrop = document.getElementById('modalBackdrop');
+        backdrop.classList.remove('show');
+        setTimeout(() => backdrop.style.display = 'none', 200);
+    }
+
+    function showToast(msg, isErr = false) {
+        sfx(isErr ? 'error' : 'success');
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.style.borderColor = isErr ? '#FF5252' : '#22C55E';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // =========================================================================
+    // NAVIGATION & SWITCH HELPERS
+    // =========================================================================
+    function switchTab(page, el) {
+        sfx('tab');
+        document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById('page-' + page).classList.add('active');
+        el.classList.add('active');
+    }
+
+    function toggleSwitch(el) {
+        sfx('click');
+        el.classList.toggle('on');
+    }
+
+    function setSwitchState(id, state) {
+        const el = document.getElementById(id);
+        if (state) el.classList.add('on');
+        else el.classList.remove('on');
+    }
+
+    function getSwitchState(id) {
+        return document.getElementById(id).classList.contains('on');
+    }
+
+    db.ref('.info/connected').on('value', snap => {
+        const online = snap.val() === true;
+        document.getElementById('connText').innerText = online ? 'ONLINE' : 'OFFLINE';
+        document.getElementById('connDot').style.background = online ? '#22C55E' : '#FF5252';
+        document.getElementById('connDot').style.boxShadow = online ? '0 0 10px #22C55E' : '0 0 10px #FF5252';
+    });
+
+    // =========================================================================
+    // 1. DEDICATED KEY MANAGEMENT (CREATE, LIST, FILTER, EDIT, RESET, BAN, DELETE)
+    // =========================================================================
+    let allKeysData = {};
+    let currentKeyFilter = 'ALL';
+
+    function setKeyFilter(filter, el) {
+        sfx('click');
+        currentKeyFilter = filter;
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        renderKeys();
+    }
+
+    function generateRandomKey() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let key = 'PHTM-';
+        for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 4; j++) key += chars.charAt(Math.floor(Math.random() * chars.length));
+            if (i < 2) key += '-';
+        }
+        document.getElementById('newKey').value = key;
+    }
+
+    function formatDate(d) {
+        const p = n => n < 10 ? '0' + n : n;
+        return `${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    function parseExpiryMs(str) {
+        if (!str || str.toLowerCase() === 'lifetime') return 0;
+        const parts = str.split(' ');
+        const dParts = parts[0].split('-');
+        if (dParts.length !== 3) return -1;
+        const tParts = (parts[1] || '00:00:00').split(':');
+        return new Date(dParts[2], dParts[1] - 1, dParts[0], tParts[0] || 0, tParts[1] || 0, tParts[2] || 0).getTime();
+    }
+
+    function createKey() {
+        const key = document.getElementById('newKey').value.trim().toUpperCase();
+        const days = document.getElementById('validityDays').value;
+        const maxDev = parseInt(document.getElementById('maxDevices').value) || 1;
+
+        if (!key) return showToast("ENTER OR GENERATE A KEY", true);
+
+        let validity = "Lifetime";
+        if (days !== "lifetime") {
+            const d = new Date();
+            d.setDate(d.getDate() + parseInt(days));
+            validity = formatDate(d);
+        }
+
+        const payload = {
+            status: "ACTIVE",
+            keyStatus: "ACTIVE",
+            validity: validity,
+            maxDevices: maxDev,
+            deviceCount: 0,
+            activatedAt: formatDate(new Date())
+        };
+
+        db.ref('FIXA_MODS/' + key).set(payload);
+        db.ref('FIXAMODS_USERS/' + key).set(payload);
+
+        document.getElementById('newKey').value = "";
+        showToast("KEY ACTIVATED: " + key);
+    }
+
+    db.ref('FIXA_MODS').on('value', snap => {
+        allKeysData = snap.val() || {};
+        renderKeys();
+    });
+
+    function renderKeys() {
+        const list = document.getElementById('keysList');
+        const q = (document.getElementById('searchKey').value || '').toLowerCase();
+        list.innerHTML = "";
+
+        let total = 0, active = 0, devices = 0;
+
+        Object.keys(allKeysData).reverse().forEach(k => {
+            const u = allKeysData[k];
+            total++;
+            const isBanned = u.keyStatus === 'BANNED' || u.status !== 'ACTIVE';
+            if (!isBanned) active++;
+            const devCount = u.devices ? Object.keys(u.devices).length : 0;
+            devices += devCount;
+
+            // Filter Check
+            if (currentKeyFilter === 'ACTIVE' && isBanned) return;
+            if (currentKeyFilter === 'BANNED' && !isBanned) return;
+
+            const model = (u.lastDeviceModel || '').toLowerCase();
+            const valStr = (u.validity || '').toLowerCase();
+            if (q && !k.toLowerCase().includes(q) && !model.includes(q) && !valStr.includes(q)) return;
+
+            const modelDisplay = u.lastDeviceModel ? ` • ${u.lastDeviceModel}` : '';
+
+            list.innerHTML += `
+                <div class="item-card chamfer-sm">
+                    <div class="item-top">
+                        <span class="mono" style="font-weight:700; font-size:15px; cursor:pointer;" onclick="copyText('${k}')">${k} 📋</span>
+                        <span class="badge ${isBanned ? 'badge-banned' : 'badge-active'}">${isBanned ? 'BANNED' : 'ACTIVE'}</span>
+                    </div>
+                    <div class="item-meta">
+                        <span>EXP: <b>${u.validity || 'N/A'}</b></span>
+                        <span>DEV: <b>${devCount}/${u.maxDevices || 1}</b>${modelDisplay}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-info btn-sm chamfer-sm" onclick="openEditKeyModal('${k}')">EDIT</button>
+                        <button class="btn btn-sec btn-sm chamfer-sm" onclick="resetDev('${k}')">RESET DEV</button>
+                        <button class="btn btn-sec btn-sm chamfer-sm" onclick="toggleBan('${k}', ${isBanned})">${isBanned ? 'UNBAN' : 'BAN'}</button>
+                        <button class="btn btn-danger btn-sm chamfer-sm" onclick="confirmDeleteKey('${k}')">DELETE</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('statTotal').innerText = total;
+        document.getElementById('statActive').innerText = active;
+        document.getElementById('statDevices').innerText = devices;
+    }
+
+    function openEditKeyModal(k) {
+        const u = allKeysData[k];
+        if (!u) return;
+
+        const html = `
+            <label>KEY ID (READ ONLY)</label>
+            <input type="text" class="mono" value="${k}" disabled style="opacity:0.6;">
+            
+            <label>EXTEND / ADD DAYS (OPTIONAL)</label>
+            <select id="editKeyAddDays">
+                <option value="0">-- Keep Current Validity --</option>
+                <option value="1">+1 Day</option>
+                <option value="7">+7 Days</option>
+                <option value="30">+30 Days</option>
+                <option value="lifetime">Set Lifetime (∞)</option>
+            </select>
+
+            <label>OR EDIT EXACT EXPIRY (dd-MM-yyyy HH:mm:ss)</label>
+            <input type="text" id="editKeyValidity" class="mono" value="${u.validity || 'Lifetime'}">
+
+            <label>MAX DEVICES LIMIT</label>
+            <input type="number" id="editKeyMaxDev" value="${u.maxDevices || 1}" min="1">
+        `;
+
+        showCustomModal("EDIT LICENSE KEY", html, "UPDATE KEY", false, () => {
+            const addDays = document.getElementById('editKeyAddDays').value;
+            let newValidity = document.getElementById('editKeyValidity').value.trim();
+            const newMaxDev = parseInt(document.getElementById('editKeyMaxDev').value) || 1;
+
+            if (addDays === "lifetime") {
+                newValidity = "Lifetime";
+            } else if (parseInt(addDays) > 0) {
+                const baseMs = parseExpiryMs(newValidity);
+                const d = (baseMs > Date.now()) ? new Date(baseMs) : new Date();
+                d.setDate(d.getDate() + parseInt(addDays));
+                newValidity = formatDate(d);
+            }
+
+            const updates = {
+                validity: newValidity,
+                maxDevices: newMaxDev
+            };
+
+            db.ref('FIXA_MODS/' + k).update(updates);
+            db.ref('FIXAMODS_USERS/' + k).update(updates);
+            showToast("KEY UPDATED: " + k);
+        });
+    }
+
+    function deleteAllExpiredKeys() {
+        showCustomModal("CLEAN EXPIRED KEYS", "Delete all expired keys from database?", "CLEAN ALL", true, () => {
+            let deleted = 0;
+            const now = Date.now();
+            Object.keys(allKeysData).forEach(k => {
+                const expMs = parseExpiryMs(allKeysData[k].validity);
+                if (expMs > 0 && expMs < now) {
+                    db.ref('FIXA_MODS/' + k).remove();
+                    db.ref('FIXAMODS_USERS/' + k).remove();
+                    deleted++;
+                }
+            });
+            showToast(`CLEANED ${deleted} EXPIRED KEYS`, deleted === 0);
+        });
+    }
+
+    function copyText(txt) {
+        navigator.clipboard.writeText(txt);
+        showToast("COPIED: " + txt);
+    }
+
+    function resetDev(k) {
+        showCustomModal("RESET DEVICE", `Unlink all devices bound to ${k}?`, "RESET", false, () => {
+            db.ref(`FIXA_MODS/${k}/devices`).remove();
+            db.ref(`FIXA_MODS/${k}/deviceCount`).set(0);
+            db.ref(`FIXAMODS_USERS/${k}/devices`).remove();
+            db.ref(`FIXAMODS_USERS/${k}/deviceCount`).set(0);
+            showToast("DEVICE UNLINKED");
+        });
+    }
+
+    function toggleBan(k, currentlyBanned) {
+        const newState = currentlyBanned ? "ACTIVE" : "BANNED";
+        const updates = { keyStatus: newState, status: currentlyBanned ? "ACTIVE" : "INACTIVE" };
+        db.ref('FIXA_MODS/' + k).update(updates);
+        db.ref('FIXAMODS_USERS/' + k).update(updates);
+        showToast("KEY " + newState, !currentlyBanned);
+    }
+
+    function confirmDeleteKey(k) {
+        showCustomModal("DELETE KEY", `Permanently delete license key <b>${k}</b>?`, "DELETE", true, () => {
+            db.ref('FIXA_MODS/' + k).remove();
+            db.ref('FIXAMODS_USERS/' + k).remove();
+            showToast("KEY DELETED", true);
+        });
+    }
+
+    // =========================================================================
+    // 2. FEATURE SWITCHES (CREATE, LIST, EDIT, DELETE)
+    // =========================================================================
+    let allSwitchesData = {};
+
+    function addFeature() {
+        const id = document.getElementById('featId').value.trim().replace(/\s+/g, '_');
+        const label = document.getElementById('featLabel').value.trim();
+        if (!id || !label) return showToast("SWITCH ID & TITLE REQUIRED", true);
+
+        const data = {
+            enabled: true,
+            label: label.toUpperCase(),
+            desc: document.getElementById('featDesc').value.trim(),
+            badge: document.getElementById('featBadge').value,
+            url: document.getElementById('featUrl').value.trim(),
+            path: document.getElementById('featPath').value.trim()
+        };
+
+        const delRaw = document.getElementById('featDeleteFiles').value.trim();
+        if (delRaw) data.deleteFiles = delRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+        const childRaw = document.getElementById('featChildren').value.trim();
+        if (childRaw) {
+            data.children = {};
+            childRaw.split(',').forEach((cName, idx) => {
+                const clean = cName.trim();
+                if (clean) data.children['sub_' + (idx + 1)] = { label: clean, enabled: false };
+            });
+        }
+
+        db.ref('FIXA_CONFIG/switches/' + id).set(data);
+        ['featId', 'featLabel', 'featDesc', 'featUrl', 'featDeleteFiles', 'featChildren'].forEach(i => document.getElementById(i).value = '');
+        showToast("FEATURE DEPLOYED");
+    }
+
+    db.ref('FIXA_CONFIG/switches').on('value', snap => {
+        allSwitchesData = snap.val() || {};
+        const list = document.getElementById('featuresList');
+        list.innerHTML = "";
+        let count = 0;
+
+        Object.keys(allSwitchesData).forEach(id => {
+            count++;
+            const f = allSwitchesData[id];
+            const childCount = f.children ? Object.keys(f.children).length : 0;
+
+            list.innerHTML += `
+                <div class="item-card chamfer-sm">
+                    <div class="item-top">
+                        <strong>${f.label} <span class="badge badge-info">${f.badge || 'MOD'}</span></strong>
+                        <span class="mono" style="font-size:11px; color:var(--text-muted);">#${id}</span>
+                    </div>
+                    <div class="item-meta">
+                        <span>${f.desc || 'No description'}</span>
+                        ${childCount > 0 ? `<span>• <b>${childCount} Sub-switches</b></span>` : ''}
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-info btn-sm chamfer-sm" onclick="openEditSwitchModal('${id}')">EDIT</button>
+                        <button class="btn btn-danger btn-sm chamfer-sm" onclick="deleteFeature('${id}')">DELETE</button>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('statFeatures').innerText = count;
+    });
+
+    function openEditSwitchModal(id) {
+        const f = allSwitchesData[id];
+        if (!f) return;
+
+        const delStr = Array.isArray(f.deleteFiles) ? f.deleteFiles.join(', ') : '';
+        const childStr = f.children ? Object.values(f.children).map(c => c.label).join(', ') : '';
+
+        const html = `
+            <label>TITLE</label>
+            <input type="text" id="edSwLabel" value="${f.label || ''}">
+            <label>DESCRIPTION</label>
+            <input type="text" id="edSwDesc" value="${f.desc || ''}">
+            <label>BADGE</label>
+            <select id="edSwBadge">
+                <option value="SAFE" ${f.badge === 'SAFE' ? 'selected' : ''}>SAFE</option>
+                <option value="RISK" ${f.badge === 'RISK' ? 'selected' : ''}>RISK</option>
+                <option value="VIP" ${f.badge === 'VIP' ? 'selected' : ''}>VIP</option>
+                <option value="" ${!f.badge ? 'selected' : ''}>NONE</option>
+            </select>
+            <label>ZIP URL</label>
+            <input type="text" id="edSwUrl" value="${f.url || ''}">
+            <label>TARGET PATH</label>
+            <input type="text" id="edSwPath" class="mono" value="${f.path || ''}">
+            <label>DELETE FILES ON OFF (COMMA SEPARATED)</label>
+            <input type="text" id="edSwDel" class="mono" value="${delStr}">
+            <label>SUB-SWITCHES (COMMA SEPARATED)</label>
+            <input type="text" id="edSwChild" value="${childStr}">
+        `;
+
+        showCustomModal("EDIT SWITCH: " + id, html, "UPDATE", false, () => {
+            const updates = {
+                enabled: true,
+                label: document.getElementById('edSwLabel').value.trim().toUpperCase(),
+                desc: document.getElementById('edSwDesc').value.trim(),
+                badge: document.getElementById('edSwBadge').value,
+                url: document.getElementById('edSwUrl').value.trim(),
+                path: document.getElementById('edSwPath').value.trim()
+            };
+
+            const dRaw = document.getElementById('edSwDel').value.trim();
+            updates.deleteFiles = dRaw ? dRaw.split(',').map(s => s.trim()).filter(Boolean) : null;
+
+            const cRaw = document.getElementById('edSwChild').value.trim();
+            if (cRaw) {
+                updates.children = {};
+                cRaw.split(',').forEach((cn, idx) => {
+                    if (cn.trim()) updates.children['sub_' + (idx + 1)] = { label: cn.trim(), enabled: false };
+                });
+            } else {
+                updates.children = null;
+            }
+
+            db.ref('FIXA_CONFIG/switches/' + id).update(updates);
+            showToast("SWITCH UPDATED");
+        });
+    }
+
+    function deleteFeature(id) {
+        showCustomModal("DELETE SWITCH", `Remove switch <b>${id}</b> from user app?`, "DELETE", true, () => {
+            db.ref('FIXA_CONFIG/switches/' + id).remove();
+            showToast("SWITCH DELETED", true);
+        });
+    }
+
+    // =========================================================================
+    // 3. MOD PACKAGES / MOD JOBS (CREATE, LIST, EDIT, DELETE)
+    // =========================================================================
+    let allModJobsData = {};
+
+    function addModJob() {
+        const name = document.getElementById('jobName').value.trim();
+        const url = document.getElementById('jobUrl').value.trim();
+        if (!name || !url) return showToast("PACKAGE NAME & URL REQUIRED", true);
+
+        db.ref('FIXA_CONFIG/mod_jobs').push({
+            enabled: true,
+            name: name.toUpperCase(),
+            description: document.getElementById('jobDesc').value.trim(),
+            url: url,
+            destPath: document.getElementById('jobPath').value.trim(),
+            order: Date.now()
+        });
+
+        document.getElementById('jobName').value = "";
+        document.getElementById('jobDesc').value = "";
+        document.getElementById('jobUrl').value = "";
+        showToast("MOD PACKAGE UPLOADED");
+    }
+
+    db.ref('FIXA_CONFIG/mod_jobs').on('value', snap => {
+        allModJobsData = snap.val() || {};
+        const list = document.getElementById('modJobsList');
+        list.innerHTML = "";
+
+        Object.keys(allModJobsData).forEach(key => {
+            const j = allModJobsData[key];
+            list.innerHTML += `
+                <div class="item-card chamfer-sm">
+                    <div class="item-top">
+                        <strong>${j.name}</strong>
+                        <span class="badge badge-info">PACKAGE</span>
+                    </div>
+                    <div class="item-meta">
+                        <span>${j.description || 'No description'}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-info btn-sm chamfer-sm" onclick="openEditJobModal('${key}')">EDIT</button>
+                        <button class="btn btn-danger btn-sm chamfer-sm" onclick="deleteModJob('${key}')">DELETE</button>
+                    </div>
+                </div>
+            `;
+        });
+    });
+
+    function openEditJobModal(key) {
+        const j = allModJobsData[key];
+        if (!j) return;
+
+        const html = `
+            <label>PACKAGE NAME</label>
+            <input type="text" id="edJobName" value="${j.name || ''}">
+            <label>DESCRIPTION</label>
+            <input type="text" id="edJobDesc" value="${j.description || ''}">
+            <label>ZIP URL</label>
+            <input type="text" id="edJobUrl" value="${j.url || ''}">
+            <label>DESTINATION PATH</label>
+            <input type="text" id="edJobPath" class="mono" value="${j.destPath || ''}">
+        `;
+
+        showCustomModal("EDIT MOD PACKAGE", html, "UPDATE", false, () => {
+            db.ref('FIXA_CONFIG/mod_jobs/' + key).update({
+                name: document.getElementById('edJobName').value.trim().toUpperCase(),
+                description: document.getElementById('edJobDesc').value.trim(),
+                url: document.getElementById('edJobUrl').value.trim(),
+                destPath: document.getElementById('edJobPath').value.trim()
+            });
+            showToast("PACKAGE UPDATED");
+        });
+    }
+
+    function deleteModJob(key) {
+        showCustomModal("DELETE PACKAGE", "Delete this mod package permanently?", "DELETE", true, () => {
+            db.ref('FIXA_CONFIG/mod_jobs/' + key).remove();
+            showToast("PACKAGE DELETED", true);
+        });
+    }
+
+    // =========================================================================
+    // 4. NOTIFICATIONS & UPDATE NOTES (CREATE, LIST, EDIT, DELETE)
+    // =========================================================================
+    let allNotifsData = {};
+    let allUpdatesData = {};
+
+    function sendNotification() {
+        const title = document.getElementById('notifTitle').value.trim();
+        const message = document.getElementById('notifMsg').value.trim();
+        if (!title || !message) return showToast("ENTER TITLE & MESSAGE", true);
+
+        db.ref('FIXA_CONFIG/notifications').push({
+            title: title,
+            message: message,
+            timestamp: Date.now()
+        });
+
+        document.getElementById('notifTitle').value = "";
+        document.getElementById('notifMsg').value = "";
+        showToast("NOTIFICATION SENT");
+    }
+
+    db.ref('FIXA_CONFIG/notifications').on('value', snap => {
+        allNotifsData = snap.val() || {};
+        const list = document.getElementById('notifsList');
+        list.innerHTML = "";
+
+        Object.keys(allNotifsData).reverse().forEach(k => {
+            const n = allNotifsData[k];
+            list.innerHTML += `
+                <div class="item-card chamfer-sm">
+                    <div class="item-top">
+                        <strong>${n.title}</strong>
+                    </div>
+                    <div class="item-meta">${n.message}</div>
+                    <div class="item-actions">
+                        <button class="btn btn-info btn-sm chamfer-sm" onclick="openEditNotifModal('${k}')">EDIT</button>
+                        <button class="btn btn-danger btn-sm chamfer-sm" onclick="db.ref('FIXA_CONFIG/notifications/${k}').remove(); showToast('DELETED', true)">DELETE</button>
+                    </div>
+                </div>
+            `;
+        });
+    });
+
+    function openEditNotifModal(k) {
+        const n = allNotifsData[k];
+        if (!n) return;
+        const html = `
+            <label>TITLE</label>
+            <input type="text" id="edNotifTitle" value="${n.title || ''}">
+            <label>MESSAGE</label>
+            <textarea id="edNotifMsg" rows="3">${n.message || ''}</textarea>
+        `;
+        showCustomModal("EDIT NOTIFICATION", html, "UPDATE", false, () => {
+            db.ref('FIXA_CONFIG/notifications/' + k).update({
+                title: document.getElementById('edNotifTitle').value.trim(),
+                message: document.getElementById('edNotifMsg').value.trim()
+            });
+            showToast("NOTIFICATION UPDATED");
+        });
+    }
+
+    function postUpdateNote() {
+        const title = document.getElementById('updNoteTitle').value.trim();
+        const desc = document.getElementById('updNoteDesc').value.trim();
+        if (!title) return showToast("ENTER UPDATE TITLE", true);
+
+        const dateStr = formatDate(new Date()).split(' ')[0];
+
+        db.ref('FIXA_CONFIG/updates').push({
+            title: title,
+            description: desc,
+            date: dateStr,
+            timestamp: Date.now()
+        });
+
+        db.ref('FIXA_CONFIG/global').update({
+            latestUpdateTitle: title,
+            latestUpdateDesc: desc
+        });
+
+        document.getElementById('updNoteTitle').value = "";
+        document.getElementById('updNoteDesc').value = "";
+        showToast("UPDATE NOTE PUBLISHED");
+    }
+
+    db.ref('FIXA_CONFIG/updates').on('value', snap => {
+        allUpdatesData = snap.val() || {};
+        const list = document.getElementById('updatesList');
+        list.innerHTML = "";
+
+        Object.keys(allUpdatesData).reverse().forEach(k => {
+            const u = allUpdatesData[k];
+            list.innerHTML += `
+                <div class="item-card chamfer-sm">
+                    <div class="item-top">
+                        <strong>${u.title} <span style="color:var(--text-muted); font-size:11px;">(${u.date || ''})</span></strong>
+                    </div>
+                    <div class="item-meta">${u.description || ''}</div>
+                    <div class="item-actions">
+                        <button class="btn btn-info btn-sm chamfer-sm" onclick="openEditUpdateModal('${k}')">EDIT</button>
+                        <button class="btn btn-danger btn-sm chamfer-sm" onclick="db.ref('FIXA_CONFIG/updates/${k}').remove(); showToast('DELETED', true)">DELETE</button>
+                    </div>
+                </div>
+            `;
+        });
+    });
+
+    function openEditUpdateModal(k) {
+        const u = allUpdatesData[k];
+        if (!u) return;
+        const html = `
+            <label>UPDATE TITLE</label>
+            <input type="text" id="edUpdTitle" value="${u.title || ''}">
+            <label>DETAILS</label>
+            <textarea id="edUpdDesc" rows="3">${u.description || ''}</textarea>
+        `;
+        showCustomModal("EDIT UPDATE NOTE", html, "UPDATE", false, () => {
+            db.ref('FIXA_CONFIG/updates/' + k).update({
+                title: document.getElementById('edUpdTitle').value.trim(),
+                description: document.getElementById('edUpdDesc').value.trim()
+            });
+            showToast("UPDATE NOTE EDITED");
+        });
+    }
+
+    // =========================================================================
+    // 5. BRANDING, CUSTOM IMAGE & SYSTEM SETTINGS
+    // =========================================================================
+    let uploadedLogoBase64 = "";
+
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const MAX = 250;
+                let w = img.width, h = img.height;
+                if (w > h && w > MAX) { h *= MAX / w; w = MAX; }
+                else if (h > MAX) { w *= MAX / h; h = MAX; }
+
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                uploadedLogoBase64 = canvas.toDataURL('image/png', 0.85);
+                document.getElementById('logoPreview').src = uploadedLogoBase64;
+                document.getElementById('headerLogo').src = uploadedLogoBase64;
+                showToast("CUSTOM LOGO READY");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function resetLogoToDefault() {
+        showCustomModal("RESET LOGO", "Restore default vector skull logo in app?", "RESET", true, () => {
+            uploadedLogoBase64 = "";
+            db.ref('FIXA_CONFIG/BRANDING').update({ logoBase64: "", logoUrl: "" });
+            document.getElementById('logoPreview').src = "https://via.placeholder.com/100/171719/FFFFFF?text=SKULL";
+            showToast("DEFAULT LOGO RESTORED");
+        });
+    }
+
+    db.ref('FIXA_CONFIG/BRANDING').on('value', snap => {
+        const b = snap.val();
+        if (!b) return;
+        if (b.appName) {
+            document.getElementById('cfgAppName').value = b.appName;
+            document.getElementById('headerTitle').innerText = b.appName;
+        }
+        if (b.buttonText) document.getElementById('cfgBtnText').value = b.buttonText;
+        if (b.edition) document.getElementById('cfgEdition').value = b.edition;
+        if (b.hintText) document.getElementById('cfgHintText').value = b.hintText;
+        if (b.telegramUrl) document.getElementById('cfgTelegram').value = b.telegramUrl;
+        if (b.youtubeUrl) document.getElementById('cfgYoutube').value = b.youtubeUrl;
+        if (b.logoBase64) {
+            uploadedLogoBase64 = b.logoBase64;
+            document.getElementById('logoPreview').src = b.logoBase64;
+            document.getElementById('headerLogo').src = b.logoBase64;
+        }
+        setSwitchState('swForceYt', b.forceYoutube === true);
+        setSwitchState('swForceTg', b.forceTelegram === true);
+        setSwitchState('swMaint', b.maintenanceEnabled === true);
+        if (b.maintenanceMessage) document.getElementById('maintMsg').value = b.maintenanceMessage;
+        if (b.maintenanceEndTime) document.getElementById('maintEnd').value = b.maintenanceEndTime;
+        setSwitchState('swUpdate', b.updateEnabled === true);
+        if (b.updateTitle) document.getElementById('updTitle').value = b.updateTitle;
+        if (b.updateMessage) document.getElementById('updMsg').value = b.updateMessage;
+        if (b.mediaFireUrl) document.getElementById('updUrl').value = b.mediaFireUrl;
+    });
+
+    function saveBranding() {
+        const updates = {
+            appName: document.getElementById('cfgAppName').value.trim() || "PHANTOM",
+            buttonText: document.getElementById('cfgBtnText').value.trim() || "UNLOCK",
+            edition: document.getElementById('cfgEdition').value.trim() || "NO ACCOUNT. NO PASSWORD. JUST YOUR KEY.",
+            hintText: document.getElementById('cfgHintText').value.trim() || "PHTM-XXXX-XXXX-XXXX"
+        };
+        if (uploadedLogoBase64) updates.logoBase64 = uploadedLogoBase64;
+
+        db.ref('FIXA_CONFIG/BRANDING').update(updates);
+        db.ref('FIXA_CONFIG/global').update({
+            gamePackage: document.getElementById('cfgGamePkg').value
+        });
+        showToast("BRANDING SAVED");
+    }
+
+    function saveSocialConfig() {
+        const yt = getSwitchState('swForceYt');
+        const tg = getSwitchState('swForceTg');
+        db.ref('FIXA_CONFIG/BRANDING').update({
+            telegramUrl: document.getElementById('cfgTelegram').value.trim(),
+            youtubeUrl: document.getElementById('cfgYoutube').value.trim(),
+            forceYoutube: yt,
+            forceTelegram: tg,
+            forceBoth: (yt && tg)
+        });
+        showToast("LINKS & RULES SAVED");
+    }
+
+    function saveMaintenance() {
+        db.ref('FIXA_CONFIG/BRANDING').update({
+            maintenanceEnabled: getSwitchState('swMaint'),
+            maintenanceMessage: document.getElementById('maintMsg').value.trim() || "Service is temporarily unavailable.",
+            maintenanceEndTime: document.getElementById('maintEnd').value.trim()
+        });
+        showToast("MAINTENANCE UPDATED");
+    }
+
+    function saveUpdateConfig() {
+        db.ref('FIXA_CONFIG/BRANDING').update({
+            updateEnabled: getSwitchState('swUpdate'),
+            updateForce: true,
+            updateTitle: document.getElementById('updTitle').value.trim() || "NEW UPDATE AVAILABLE",
+            updateMessage: document.getElementById('updMsg').value.trim() || "A new version is available.",
+            mediaFireUrl: document.getElementById('updUrl').value.trim()
+        });
+        showToast("APP UPDATE DEPLOYED");
+    }
+
+    // =========================================================================
+    // ANIMATED PARTICLE BACKGROUND
+    // =========================================================================
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+        particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 1.6 + 0.5,
+            s: Math.random() * 0.6 + 0.2,
+            a: Math.random() * 0.4 + 0.1
+        });
+    }
+
+    function animBg() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+        particles.forEach(p => {
+            p.y -= p.s;
+            if (p.y < 0) { p.y = H; p.x = Math.random() * W; }
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.a})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        requestAnimationFrame(animBg);
+    }
+    animBg();
+</script>
+</body>
+</html>
