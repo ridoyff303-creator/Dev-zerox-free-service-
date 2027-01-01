@@ -1,0 +1,2 @@
+UPLOAD TEST - ON FILE
+This is a harmless test file for checking file upload only.
